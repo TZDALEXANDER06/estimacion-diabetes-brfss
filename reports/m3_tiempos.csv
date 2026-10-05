@@ -1,0 +1,7 @@
+grupo,modelo,segundos_un_ajuste
+M-risk,logistica,1.7702361999545246
+M-risk,random_forest,23.496699400013313
+M-risk,xgboost,4.827600099961273
+M-full,logistica,2.9256402000319213
+M-full,random_forest,31.424010999966413
+M-full,xgboost,5.362989900051616
