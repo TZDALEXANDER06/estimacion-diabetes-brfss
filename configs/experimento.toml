@@ -1,0 +1,14 @@
+# Parametros globales del experimento. Unico lugar donde se fija la semilla.
+semilla = 42
+proporcion_prueba = 0.15
+n_folds = 5
+
+[rutas]
+xpt = "data/raw/LLCP2015.XPT"
+codebook_pdf = "data/raw/codebook15_llcp.pdf"
+cohorte = "data/processed/cohorte.parquet"
+particiones = "data/processed/particiones.parquet"
+hash_particiones = "configs/particiones.sha256"
+reportes = "reports"
+artefactos = "artifacts"
+registro_prueba = "reports/acceso_prueba.log"

@@ -1,0 +1,103 @@
+variable,valor,etiqueta,frecuencia
+DIABETE3,1,Yes,57256
+DIABETE3,2,"Yes, but female told only during pregnancy----Go to Section 07.7.1 SEX",3608
+DIABETE3,3,No----Go to Section 07.7.1 SEX,372104
+DIABETE3,4,"No, pre-diabetes or borderline diabetes----Go to Section 07.7.1 SEX",7690
+DIABETE3,7,Don’t know/Not Sure----Go to Section 07.7.1 SEX,598
+DIABETE3,9,Refused----Go to Section 07.7.1 SEX,193
+DIABETE3,BLANK,Not asked or Missing,7
+_AGEG5YR,1,Age 18 to 24 Notes: 18 <= AGE <= 24,24192
+_AGEG5YR,2,Age 25 to 29 Notes: 25 <= AGE <= 29,19746
+_AGEG5YR,3,Age 30 to 34 Notes: 30 <= AGE <= 34,22917
+_AGEG5YR,4,Age 35 to 39 Notes: 35 <= AGE <= 39,24545
+_AGEG5YR,5,Age 40 to 44 Notes: 40 <= AGE <= 44,25942
+_AGEG5YR,6,Age 45 to 49 Notes: 45 <= AGE <= 49,30276
+_AGEG5YR,7,Age 50 to 54 Notes: 50 <= AGE <= 54,39881
+_AGEG5YR,8,Age 55 to 59 Notes: 55 <= AGE <= 59,46209
+_AGEG5YR,9,Age 60 to 64 Notes: 60 <= AGE <= 64,49794
+_AGEG5YR,10,Age 65 to 69 Notes: 65 <= AGE <= 69,49264
+_AGEG5YR,11,Age 70 to 74 Notes: 70 <= AGE <= 74,38362
+_AGEG5YR,12,Age 75 to 79 Notes: 75 <= AGE <= 79,28232
+_AGEG5YR,13,Age 80 or older Notes: 80 <= AGE <= 99,36760
+_AGEG5YR,14,Don’t know/Refused/Missing Notes: 7 <= AGE <= 9,5336
+SEX,1,Male,186938
+SEX,2,Female,254518
+_BMI5,1 - 9999,1 or greater Notes: WTKG3/(HTM4*HTM4) (Has 2 implied decimal places),405058
+_BMI5,BLANK,Don’t know/Refused/Missing Notes: WTKG3 = 777 or 999 or HTM4 = 777 or 999,36398
+_RFHYPE5,1,No Notes: BPHIGH4 = 2 or 3 or 4,261901
+_RFHYPE5,2,Yes Notes: BPHIGH4 = 1,178188
+_RFHYPE5,9,Don’t know/Not Sure/Refused/Missing Notes: BPHIGH4 = 7 or 9 or Missing,1367
+_RFCHOL,1,No Notes: BLOODCHO=1 and TOLDHI2 = 2,218771
+_RFCHOL,2,Yes Notes: BLOODCHO=1 and TOLDHI2 = 1,159970
+_RFCHOL,9,Don’t know/Not Sure Or Refused/Missing Notes: BLOODCHO=1 and TOLDHI2 = 7 or 9 or Missing,3561
+_RFCHOL,BLANK,Missing Notes: BLOODCHO = 2 or 7 or 9 or Missing,59154
+_TOTINDA,1,Had physical activity or exercise Notes: EXERANY2 = 1,296020
+_TOTINDA,2,No physical activity or exercise in last 30 days Notes: EXERANY2 = 2,107444
+_TOTINDA,9,Don’t know/Refused/Missing Notes: EXERANY2 = 7 or 9 or Missing,37992
+_SMOKER3,1,Current smoker - now smokes every day Notes: SMOKE100 = 1 and SMOKEDAY = 1,43583
+_SMOKER3,2,Current smoker - now smokes some days Notes: SMOKE100 = 1 and SMOKEDAY = 2,17998
+_SMOKER3,3,Former smoker Notes: SMOKE100 = 1 and SMOKEDAY = 3,122277
+_SMOKER3,4,Never smoked Notes: SMOKE100 = 2,239608
+_SMOKER3,9,Don’t know/Refused/Missing Notes: SMOKE100 = 1 and SMOKEDAY = 9 or SMOKE100 = 7 or 9 or Missing,17990
+_RFDRHV5,1,No Notes: SEX = 1 and _DRNKWEK <= 14 or SEX = 2 and _DRNKWEK <= 7 or ALCDAY5 = 888,393658
+_RFDRHV5,2,Yes Notes: SEX = 1 and _DRNKWEK > 14 or SEX = 2 and _DRNKWEK > 7,22065
+_RFDRHV5,9,Don’t know/Refused/Missing Notes: _DRNKWEK = 99900,25733
+_FRTLT1,1,Consumed fruit one or more times per day,247817
+_FRTLT1,2,Consumed fruit less than one time per day,149928
+_FRTLT1,9,"Don´t know, refused or missing values",43711
+_VEGLT1,1,Consumed vegetables one or more times per day,309561
+_VEGLT1,2,Consumed vegetables less than one time per day,80778
+_VEGLT1,9,"Don´t know, refused or missing values",51117
+CVDSTRK3,1,Yes,18269
+CVDSTRK3,2,No,421897
+CVDSTRK3,7,Don’t know/Not sure,1146
+CVDSTRK3,9,Refused,144
+_MICHD,1,Reported having MI or CHD Notes: CVDINFR4=1 OR CVDCRHD4=1,38633
+_MICHD,2,Did not report having MI or CHD Notes: CVDINFR4=2 AND CVDCRHD4=2,398881
+_MICHD,BLANK,"Not asked or Missing Notes: CVDINFR4=7, 9 OR MISSING OR CVDCRHD4=7, 9, OR MISSING",3942
+_CHOLCHK,1,Had cholesterol checked in past 5 years Notes: BLOODCHO = 1 and CHOLCHK = 1 or 2 or 3,362923
+_CHOLCHK,2,Did not have cholesterol checked in past 5 years Notes: BLOODCHO = 1 and CHOLCHK = 4,13523
+_CHOLCHK,3,Have never had cholesterol checked Notes: BLOODCHO = 2,49673
+_CHOLCHK,9,Don’t know/Not Sure Or Refused/Missing Notes: BLOODCHO = 7 or 9 or Missing  or CHOLCHK = 7 or 9 or Missing,15337
+GENHLTH,1,Excellent,76032
+GENHLTH,2,Very good,145065
+GENHLTH,3,Good,136975
+GENHLTH,4,Fair,58962
+GENHLTH,5,Poor,23175
+GENHLTH,7,Don’t know/Not Sure,799
+GENHLTH,9,Refused,446
+GENHLTH,BLANK,Not asked or Missing,2
+MENTHLTH,1 - 30,Number of days Notes: _ _ Number of days,132972
+MENTHLTH,88,None,301076
+MENTHLTH,77,Don’t know/Not sure,5204
+MENTHLTH,99,Refused,2204
+PHYSHLTH,1 - 30,Number of days,157570
+PHYSHLTH,88,None,274143
+PHYSHLTH,77,Don’t know/Not sure,7664
+PHYSHLTH,99,Refused,2078
+PHYSHLTH,BLANK,Not asked or Missing,1
+DIFFWALK,1,Yes,74664
+DIFFWALK,2,No,352198
+DIFFWALK,7,Don’t know/Not Sure,1346
+DIFFWALK,9,Refused,914
+DIFFWALK,BLANK,Not asked or Missing,12334
+HLTHPLN1,1,Yes,407556
+HLTHPLN1,2,No,32060
+HLTHPLN1,7,Don’t know/Not Sure,1052
+HLTHPLN1,9,Refused,788
+MEDCOST,1,Yes,43514
+MEDCOST,2,No,396748
+MEDCOST,7,Don’t know/Not sure,945
+MEDCOST,9,Refused,248
+MEDCOST,BLANK,Not asked or Missing,1
+_EDUCAG,1,Did not graduate High School Notes: EDUCA = 1 or 2 or 3,34259
+_EDUCAG,2,Graduated High School Notes: EDUCA = 4,123227
+_EDUCAG,3,Attended College or Technical School Notes: EDUCA = 5,120528
+_EDUCAG,4,Graduated from College or Technical School Notes: EDUCA = 6,161631
+_EDUCAG,9,Don’t know/Not sure/Missing Notes: EDUCA = 9 or Missing,1811
+_INCOMG,1,"Less than $15,000 Notes: INCOME2 = 1 or 2",38048
+_INCOMG,2,"$15,000 to less than $25,000 Notes: INCOME2 = 3 or 4",59174
+_INCOMG,3,"$25,000 to less than $35,000 Notes: INCOME2 = 5",39235
+_INCOMG,4,"$35,000 to less than $50,000 Notes: INCOME2 = 6",52052
+_INCOMG,5,"$50,000 or more Notes: INCOME2 = 7 or 8",173442
+_INCOMG,9,Don’t know/Not sure/Missing Notes: INCOME2 = 77 or 99 or Missing,79505

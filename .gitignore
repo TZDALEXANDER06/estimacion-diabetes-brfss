@@ -1,0 +1,21 @@
+# Entorno
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Datos (se regeneran o se descargan; ver README)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Artefactos pesados del modelo (se regeneran con un comando)
+artifacts/*
+!artifacts/.gitkeep
+!artifacts/*.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+~$*

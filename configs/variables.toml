@@ -1,0 +1,134 @@
+# Definicion de la variable objetivo, los predictores y su recodificacion.
+# Fuente de los codigos: BRFSS 2015 Codebook Report (CDC). Ver configs/codebook_frecuencias.csv.
+# Regla general: todo codigo que no aparezca en 'mapa', 'validos' o 'cero_si' pasa a faltante (NaN).
+
+[objetivo]
+origen = "DIABETE3"
+positivo = [1]       # "Yes" -> diabetes declarada
+negativo = [3]       # "No"
+prediabetes = [4]    # "No, pre-diabetes or borderline" -> grupo de validacion, fuera del entrenamiento
+# Se excluyen: 2 (solo embarazo), 7 (no sabe), 9 (rechaza), blanco.
+
+[diseno]
+columnas = ["_LLCPWT", "_STSTR", "_PSU", "_STATE"]
+
+# Variables que solo se preguntan a personas con diabetes: nunca pueden ser predictores (fuga).
+[fuga]
+excluidas = ["DIABAGE2", "INSULIN", "BLDSUGAR", "DOCTDIAB", "CHKHEMO3", "FEETCHK", "EYEEXAM", "DIABEYE", "DIABEDU"]
+
+[grupos]
+M_core = ["edad_grupo", "sexo_mujer", "imc", "hipertension", "colesterol_alto", "actividad_fisica"]
+M_risk = ["tabaquismo", "alcohol_elevado", "frutas_diarias", "verduras_diarias"]          # se suma a M_core
+M_clin = ["acv", "cardiopatia", "control_colesterol"]                                       # se suma a M_risk
+M_full = ["salud_general", "dias_salud_mental", "dias_salud_fisica", "dificultad_caminar",
+          "cobertura_salud", "barrera_costo", "educacion", "ingresos"]                      # se suma a M_clin
+# Variables plausiblemente posteriores al diagnostico (prueba de la hipotesis H2)
+posibles_consecuencias = ["salud_general", "dias_salud_fisica", "dificultad_caminar"]
+
+[features.edad_grupo]
+origen = "_AGEG5YR"
+tipo = "ordinal"
+validos = [1,2,3,4,5,6,7,8,9,10,11,12,13]          # 14 = no sabe/rechaza
+
+[features.sexo_mujer]
+origen = "SEX"
+tipo = "binaria"
+mapa = { "1" = 0, "2" = 1 }
+
+[features.imc]
+origen = "_BMI5"
+tipo = "numerica"
+escala = 100                                       # 2 decimales implicitos
+rango = [1, 9999]
+
+[features.hipertension]
+origen = "_RFHYPE5"
+tipo = "binaria"
+mapa = { "1" = 0, "2" = 1 }
+
+[features.colesterol_alto]
+origen = "_RFCHOL"
+tipo = "binaria"
+mapa = { "1" = 0, "2" = 1 }                        # blanco = nunca se midio el colesterol -> NaN informativo
+
+[features.actividad_fisica]
+origen = "_TOTINDA"
+tipo = "binaria"
+mapa = { "1" = 1, "2" = 0 }
+
+[features.tabaquismo]
+origen = "_SMOKER3"
+tipo = "categorica"
+validos = [1, 2, 3, 4]                             # 1 diario, 2 algunos dias, 3 exfumador, 4 nunca
+
+[features.alcohol_elevado]
+origen = "_RFDRHV5"
+tipo = "binaria"
+mapa = { "1" = 0, "2" = 1 }
+
+[features.frutas_diarias]
+origen = "_FRTLT1"
+tipo = "binaria"
+mapa = { "1" = 1, "2" = 0 }
+
+[features.verduras_diarias]
+origen = "_VEGLT1"
+tipo = "binaria"
+mapa = { "1" = 1, "2" = 0 }
+
+[features.acv]
+origen = "CVDSTRK3"
+tipo = "binaria"
+mapa = { "1" = 1, "2" = 0 }
+
+[features.cardiopatia]
+origen = "_MICHD"
+tipo = "binaria"
+mapa = { "1" = 1, "2" = 0 }
+
+[features.control_colesterol]
+origen = "_CHOLCHK"
+tipo = "categorica"
+validos = [1, 2, 3]                                # 1 en 5 anos, 2 hace mas de 5, 3 nunca
+
+[features.salud_general]
+origen = "GENHLTH"
+tipo = "ordinal"
+validos = [1, 2, 3, 4, 5]                          # 1 excelente ... 5 mala
+
+[features.dias_salud_mental]
+origen = "MENTHLTH"
+tipo = "numerica"
+rango = [1, 30]
+cero_si = [88]                                     # 88 = ninguno
+
+[features.dias_salud_fisica]
+origen = "PHYSHLTH"
+tipo = "numerica"
+rango = [1, 30]
+cero_si = [88]
+
+[features.dificultad_caminar]
+origen = "DIFFWALK"
+tipo = "binaria"
+mapa = { "1" = 1, "2" = 0 }
+
+[features.cobertura_salud]
+origen = "HLTHPLN1"
+tipo = "binaria"
+mapa = { "1" = 1, "2" = 0 }
+
+[features.barrera_costo]
+origen = "MEDCOST"
+tipo = "binaria"
+mapa = { "1" = 1, "2" = 0 }
+
+[features.educacion]
+origen = "_EDUCAG"
+tipo = "ordinal"
+validos = [1, 2, 3, 4]
+
+[features.ingresos]
+origen = "_INCOMG"
+tipo = "ordinal"
+validos = [1, 2, 3, 4, 5]
