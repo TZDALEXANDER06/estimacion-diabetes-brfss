@@ -20,7 +20,9 @@ from src.models.validacion import agregar, validar
 from src.utils import guardar_tabla
 
 G12 = grupos()["M-desplegado"]
+G13 = G12 + ["educacion"]
 G14 = G12 + ["educacion", "ingresos"]
+MODELOS = [("12 variables (publicado)", G12), ("13 = 12 + educacion", G13), ("14 = 12 + educacion + ingresos", G14)]
 
 
 def por_subgrupo(etapa, modelo, y, p, edu, ing):
@@ -39,7 +41,7 @@ def main() -> None:
     X, y, _ = cargar_desarrollo("M-full")
     params = mejores_parametros("xgboost", "M-risk")
     generales, sub = [], []
-    for nombre, cols in [("12 variables (publicado)", G12), ("14 = 12 + educacion + ingresos", G14)]:
+    for nombre, cols in MODELOS:
         r, oof = validar(crear_modelo("xgboost", cols, params), X[cols], y, {"modelo": nombre, "etapa": "desarrollo 2015"})
         generales.append(r)
         sub += por_subgrupo("desarrollo 2015", nombre, y.to_numpy(), oof, X["educacion"].to_numpy(), X["ingresos"].to_numpy())
@@ -58,7 +60,7 @@ def main() -> None:
     X25["ingresos"] = raw["_INCOMG1"].map({1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 5, 7: 5}).astype(float).to_numpy()
     y25 = (raw[cfg["objetivo"]] == 1).astype(int).to_numpy()
     filas25 = []
-    for nombre, c in [("12 variables (publicado)", G12), ("14 = 12 + educacion + ingresos", G14)]:
+    for nombre, c in MODELOS:
         m = crear_modelo("xgboost", c, params).fit(X[c], y)
         p25 = m.predict_proba(X25[c])[:, 1]
         filas25.append({"modelo": nombre, "etapa": "validacion 2025", **resumen(y25, p25)})
