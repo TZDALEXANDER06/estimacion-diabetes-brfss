@@ -5,6 +5,7 @@ n_folds = 5
 
 [rutas]
 xpt = "data/raw/LLCP2015.XPT"
+xpt_validacion = "data/raw/LLCP2025.XPT"
 codebook_pdf = "data/raw/codebook15_llcp.pdf"
 cohorte = "data/processed/cohorte.parquet"
 particiones = "data/processed/particiones.parquet"
