@@ -23,7 +23,7 @@ def estilo() -> None:
         "text.color": TEXTO, "axes.titlecolor": TEXTO, "axes.titleweight": "bold", "axes.titlesize": 12,
         "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": REJILLA,
         "grid.linewidth": 0.8, "lines.linewidth": 2, "font.size": 10, "legend.frameon": False,
-        "figure.dpi": 110,
+        "figure.dpi": 110, "axes.axisbelow": True,
     })
 
 
@@ -51,7 +51,7 @@ def barras_con_error(ax, etiquetas, valores, errores, colores, formato="{:.3f}",
     ax.grid(axis="y", visible=False)
     if referencia is not None:
         ax.axvline(referencia, color=REFERENCIA, linestyle="--", linewidth=1)
-        ax.text(referencia, len(etiquetas) - 0.4, " " + texto_referencia, color=TEXTO_2, fontsize=8)
+        ax.text(referencia, -0.55, " " + texto_referencia, color=TEXTO_2, fontsize=8, va="bottom")
 
 
 def curva_decision(ax, tabla: pd.DataFrame, color: str = CATEGORICA[0], etiqueta: str = "Modelo") -> None:
