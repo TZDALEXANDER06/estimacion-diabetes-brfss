@@ -67,6 +67,9 @@ def main(argv: list[str]) -> None:
     if len(argv) == 2:
         tareas = [(argv[0], argv[1])]
     for modelo, grupo in tareas:
+        if len(argv) != 2 and grupo in mejores.get(modelo, {}):
+            print(f"{modelo} {grupo}: ya estaba hecho, se omite (para repetirlo, ejecutelo de forma individual)")
+            continue
         mejores.setdefault(modelo, {})[grupo] = buscar(modelo, grupo)
         destino.write_text(json.dumps(mejores, indent=2, ensure_ascii=False))  # se guarda tras cada tarea
         print(modelo, grupo, mejores[modelo][grupo])
