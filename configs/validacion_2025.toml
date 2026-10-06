@@ -1,0 +1,24 @@
+# Validacion externa temporal: BRFSS 2025. Se reutilizan las reglas de recodificacion de variables.toml,
+# porque el codebook 2025 conserva los mismos codigos; solo cambian los nombres de origen.
+xpt = "data/raw/LLCP2025.XPT"
+codebook = "data/raw/codebook25_llcp-v2-508.html"
+objetivo = "DIABETE4"
+peso = "_LLCPWT"
+
+[origen]
+edad_grupo = "_AGEG5YR"
+sexo_mujer = "_SEX"
+imc = "_BMI5"
+hipertension = "_RFHYPE6"
+colesterol_alto = "_RFCHOL3"
+actividad_fisica = "_TOTINDA"
+tabaquismo = "_SMOKER3"
+alcohol_elevado = "_RFDRHV9"
+frutas_diarias = "_FRTLT1A"
+verduras_diarias = "_VEGLT1A"
+acv = "CVDSTRK3"
+cardiopatia = "_MICHD"
+
+[subgrupos]
+educacion = "_EDUCAG"
+ingresos = "_INCOMG1"

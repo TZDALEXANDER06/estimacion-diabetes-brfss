@@ -67,3 +67,9 @@ def test_grupo_desplegado_son_12_variables_sin_fuga():
     g = grupos()
     assert len(g["M-desplegado"]) == 12 and set(g["M-risk"]) < set(g["M-desplegado"]) < set(g["M-clin"])
     assert not {"salud_general", "dias_salud_fisica", "dificultad_caminar"} & set(g["M-desplegado"])
+
+
+@pytest.mark.skipif(not (RAIZ / "reports" / "v2025_verificacion_codebook.csv").exists(), reason="ejecute la validacion 2025")
+def test_archivo_2025_coincide_con_su_codebook():
+    c = pd.read_csv(RAIZ / "reports" / "v2025_verificacion_codebook.csv")
+    assert len(c) > 50 and c["coincide"].all()
