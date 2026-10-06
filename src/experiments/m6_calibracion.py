@@ -26,7 +26,7 @@ from src.models.validacion import agregar, folds
 from src.utils import cronometro, guardar_tabla
 
 MODELOS = ["logistica", "random_forest", "xgboost"]
-GRUPO = "M-risk"
+GRUPO = "M-desplegado"
 
 
 def anidada(modelo: str, X, y):

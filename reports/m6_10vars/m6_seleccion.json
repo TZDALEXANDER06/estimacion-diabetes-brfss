@@ -1,0 +1,33 @@
+{
+  "grupo": "M-risk",
+  "modelo": "xgboost",
+  "metodo_calibracion": "platt",
+  "metricas_cv": {
+    "ap": 0.3911748275763629,
+    "auroc": 0.8136339946754239,
+    "brier": 0.09644295472398114,
+    "bss": 0.16550196946992318,
+    "log_loss": 0.3142532131718376,
+    "pendiente": 1.0048451660733635,
+    "intercepto": 2.6247582324882834e-05
+  },
+  "umbral_bajo": 0.07625380703002238,
+  "umbral_alto": 0.28958315953672986,
+  "sens_espec_umbral_bajo": [
+    0.9000164379058108,
+    0.5422842472683124
+  ],
+  "sens_espec_umbral_alto": [
+    0.4393646749404126,
+    0.9000025293403481
+  ],
+  "intervalo_venn_abers": {
+    "ancho_p95": 0.0012478899741465849,
+    "porcentaje_intervalos_que_cruzan_un_corte": 0.00017810366181128683
+  },
+  "prevalencia": {
+    "cruda": 0.13335306173894934,
+    "ponderada": 0.10747144053220228,
+    "media_ponderada_de_probabilidades": 0.10008152846642361
+  }
+}

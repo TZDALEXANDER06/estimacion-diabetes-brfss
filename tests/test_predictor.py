@@ -13,7 +13,7 @@ def test_predictor_reproduce_el_calculo_manual():
     from src.models.predictor import PredictorDiabetes
 
     pred = PredictorDiabetes.cargar()
-    X, _, _ = cargar_desarrollo("M-risk")
+    X, _, _ = cargar_desarrollo("M-desplegado")
     muestra = X.sample(200, random_state=0)
     r = pred.predecir(muestra)
     manual = pred.a["calibrador"].predict(pred.a["modelo"].predict_proba(muestra[pred.variables])[:, 1])

@@ -61,3 +61,9 @@ def test_rangos_de_las_variables_recodificadas():
     for col, regla in variables()["features"].items():
         if regla["tipo"] == "binaria":
             assert set(c[col].dropna().unique()) <= {0.0, 1.0}, col
+
+
+def test_grupo_desplegado_son_12_variables_sin_fuga():
+    g = grupos()
+    assert len(g["M-desplegado"]) == 12 and set(g["M-risk"]) < set(g["M-desplegado"]) < set(g["M-clin"])
+    assert not {"salud_general", "dias_salud_fisica", "dificultad_caminar"} & set(g["M-desplegado"])

@@ -1,33 +1,33 @@
 {
-  "grupo": "M-risk",
+  "grupo": "M-desplegado",
   "modelo": "xgboost",
   "metodo_calibracion": "platt",
   "metricas_cv": {
-    "ap": 0.3911748275763629,
-    "auroc": 0.8136339946754239,
-    "brier": 0.09644295472398114,
-    "bss": 0.16550196946992318,
-    "log_loss": 0.3142532131718376,
-    "pendiente": 1.0048451660733635,
-    "intercepto": 2.6247582324882834e-05
+    "ap": 0.40353515944305646,
+    "auroc": 0.818582606540641,
+    "brier": 0.09546140347110495,
+    "bss": 0.17399508035580685,
+    "log_loss": 0.3112764693139497,
+    "pendiente": 1.0058904042167895,
+    "intercepto": -0.0002739596438703031
   },
-  "umbral_bajo": 0.07625380703002238,
-  "umbral_alto": 0.28958315953672986,
+  "umbral_bajo": 0.0756362384046302,
+  "umbral_alto": 0.2900644412549522,
   "sens_espec_umbral_bajo": [
     0.9000164379058108,
-    0.5422842472683124
+    0.5503623280048563
   ],
   "sens_espec_umbral_alto": [
-    0.4393646749404126,
+    0.45300813676337637,
     0.9000025293403481
   ],
   "intervalo_venn_abers": {
-    "ancho_p95": 0.0012478899741465849,
-    "porcentaje_intervalos_que_cruzan_un_corte": 0.00017810366181128683
+    "ancho_p95": 0.001254705144291074,
+    "porcentaje_intervalos_que_cruzan_un_corte": 0.0005069104220782779
   },
   "prevalencia": {
     "cruda": 0.13335306173894934,
     "ponderada": 0.10747144053220228,
-    "media_ponderada_de_probabilidades": 0.10008152846642361
+    "media_ponderada_de_probabilidades": 0.10023189502418303
   }
 }
