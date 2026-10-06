@@ -36,7 +36,7 @@ def grupos() -> dict[str, list[str]]:
     clin = risk + list(g["M_clin"])
     full = clin + list(g["M_full"])
     sin_consecuencias = [v for v in full if v not in g["posibles_consecuencias"]]
-    desplegado = risk + ["acv", "cardiopatia"]   # decision D9: modelo que se publica (12 variables)
+    desplegado = risk + ["acv", "cardiopatia", "educacion"]   # decisiones D9 y D10: modelo que se publica (13 variables)
     return {"M-desplegado": desplegado, "M-core": core, "M-risk": risk, "M-clin": clin, "M-full": full, "M-full-sin-consecuencias": sin_consecuencias}
 
 

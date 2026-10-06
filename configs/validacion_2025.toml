@@ -18,6 +18,7 @@ frutas_diarias = "_FRTLT1A"
 verduras_diarias = "_VEGLT1A"
 acv = "CVDSTRK3"
 cardiopatia = "_MICHD"
+educacion = "_EDUCAG"
 
 [subgrupos]
 educacion = "_EDUCAG"

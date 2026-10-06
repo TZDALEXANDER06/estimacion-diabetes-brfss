@@ -64,7 +64,7 @@ def metricas_corte(y, p, t) -> dict:
 
 def main() -> None:
     origen, sub = CFG["origen"], CFG["subgrupos"]
-    cols = [CFG["objetivo"], CFG["peso"], *origen.values(), *sub.values()]
+    cols = list(dict.fromkeys([CFG["objetivo"], CFG["peso"], *origen.values(), *sub.values()]))
     partes = [b[cols] for b in pd.read_sas(RAIZ / CFG["xpt"], format="xport", chunksize=50_000, encoding="latin-1")]
     raw = pd.concat(partes, ignore_index=True)
 

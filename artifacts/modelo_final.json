@@ -1,37 +1,37 @@
 {
-  "creado": "2026-10-05T23:47:39",
-  "git_commit": "4fa077b6fef08521b138ddd718fe3f2f70c30fb7",
+  "creado": "2026-10-06T01:14:21",
+  "git_commit": "b23d9f6b7565293abf65e29d8aaea3a363a1cd9b",
   "seleccion": {
     "grupo": "M-desplegado",
     "modelo": "xgboost",
     "metodo_calibracion": "platt",
     "metricas_cv": {
-      "ap": 0.40353515944305646,
-      "auroc": 0.818582606540641,
-      "brier": 0.09546140347110495,
-      "bss": 0.17399508035580685,
-      "log_loss": 0.3112764693139497,
-      "pendiente": 1.0058904042167895,
-      "intercepto": -0.0002739596438703031
+      "ap": 0.4084647838967032,
+      "auroc": 0.821736657452346,
+      "brier": 0.0949592780896371,
+      "bss": 0.17833985167540883,
+      "log_loss": 0.3094218735686305,
+      "pendiente": 1.0052759871288732,
+      "intercepto": -0.00025887989308648383
     },
-    "umbral_bajo": 0.0756362384046302,
-    "umbral_alto": 0.2900644412549522,
+    "umbral_bajo": 0.07533751094429988,
+    "umbral_alto": 0.2909239624739206,
     "sens_espec_umbral_bajo": [
       0.9000164379058108,
-      0.5503623280048563
+      0.5550194759206799
     ],
     "sens_espec_umbral_alto": [
-      0.45300813676337637,
+      0.4610216158461412,
       0.9000025293403481
     ],
     "intervalo_venn_abers": {
-      "ancho_p95": 0.001254705144291074,
-      "porcentaje_intervalos_que_cruzan_un_corte": 0.0005069104220782779
+      "ancho_p95": 0.0013296144238497953,
+      "porcentaje_intervalos_que_cruzan_un_corte": 0.00013152270410679643
     },
     "prevalencia": {
       "cruda": 0.13335306173894934,
       "ponderada": 0.10747144053220228,
-      "media_ponderada_de_probabilidades": 0.10023189502418303
+      "media_ponderada_de_probabilidades": 0.10473157488201423
     }
   },
   "hiperparametros": {
@@ -55,11 +55,12 @@
     "frutas_diarias",
     "verduras_diarias",
     "acv",
-    "cardiopatia"
+    "cardiopatia",
+    "educacion"
   ],
   "n_entrenamiento": 364956,
   "sha256": {
-    "artefacto": "88fe110dfa54a88067cd5ac3fee02c25943dcda2409c4e4c7a1dba65a860d1dd",
+    "artefacto": "c8315a112c63f3246d4358fc0cc8b5c92c0bdcf8bd9d38b355af007780be0ed6",
     "cohorte": "e38417cbb0b16d91825be24d6a939598e0a21dfc0f2cd05539157808f4c7c093",
     "particiones_sellado": "30e17e3a6f6b00d8713007ff6367797d5e185df44c0b2fac7f521207d1a15d29",
     "variables_toml": "441363b8370296700e1ad7c87c8022c9069049b5a88d2b9b5eb8f9b337209338"

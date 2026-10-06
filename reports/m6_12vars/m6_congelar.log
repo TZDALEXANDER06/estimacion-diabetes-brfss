@@ -1,0 +1,78 @@
+{
+  "creado": "2026-10-05T23:47:39",
+  "git_commit": "4fa077b6fef08521b138ddd718fe3f2f70c30fb7",
+  "seleccion": {
+    "grupo": "M-desplegado",
+    "modelo": "xgboost",
+    "metodo_calibracion": "platt",
+    "metricas_cv": {
+      "ap": 0.40353515944305646,
+      "auroc": 0.818582606540641,
+      "brier": 0.09546140347110495,
+      "bss": 0.17399508035580685,
+      "log_loss": 0.3112764693139497,
+      "pendiente": 1.0058904042167895,
+      "intercepto": -0.0002739596438703031
+    },
+    "umbral_bajo": 0.0756362384046302,
+    "umbral_alto": 0.2900644412549522,
+    "sens_espec_umbral_bajo": [
+      0.9000164379058108,
+      0.5503623280048563
+    ],
+    "sens_espec_umbral_alto": [
+      0.45300813676337637,
+      0.9000025293403481
+    ],
+    "intervalo_venn_abers": {
+      "ancho_p95": 0.001254705144291074,
+      "porcentaje_intervalos_que_cruzan_un_corte": 0.0005069104220782779
+    },
+    "prevalencia": {
+      "cruda": 0.13335306173894934,
+      "ponderada": 0.10747144053220228,
+      "media_ponderada_de_probabilidades": 0.10023189502418303
+    }
+  },
+  "hiperparametros": {
+    "colsample_bytree": 0.7669644012595116,
+    "learning_rate": 0.03649631783860979,
+    "max_depth": 4,
+    "min_child_weight": 2.8689532665702178,
+    "n_estimators": 763,
+    "reg_lambda": 7.688106801474955,
+    "subsample": 0.7292811728083021
+  },
+  "variables": [
+    "edad_grupo",
+    "sexo_mujer",
+    "imc",
+    "hipertension",
+    "colesterol_alto",
+    "actividad_fisica",
+    "tabaquismo",
+    "alcohol_elevado",
+    "frutas_diarias",
+    "verduras_diarias",
+    "acv",
+    "cardiopatia"
+  ],
+  "n_entrenamiento": 364956,
+  "sha256": {
+    "artefacto": "88fe110dfa54a88067cd5ac3fee02c25943dcda2409c4e4c7a1dba65a860d1dd",
+    "cohorte": "e38417cbb0b16d91825be24d6a939598e0a21dfc0f2cd05539157808f4c7c093",
+    "particiones_sellado": "30e17e3a6f6b00d8713007ff6367797d5e185df44c0b2fac7f521207d1a15d29",
+    "variables_toml": "441363b8370296700e1ad7c87c8022c9069049b5a88d2b9b5eb8f9b337209338"
+  },
+  "entorno": {
+    "python": "3.12.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "venn-abers": "1.5.4",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3"
+  },
+  "uso_previsto": "Estimacion academica de la probabilidad de un diagnostico de diabetes DECLARADO (BRFSS 2015, EE. UU.).",
+  "uso_contraindicado": "Diagnostico medico; decisiones clinicas; poblaciones fuera de EE. UU. sin revalidacion.",
+  "estado": "CONGELADO: el conjunto de prueba aun no se ha abierto."
+}

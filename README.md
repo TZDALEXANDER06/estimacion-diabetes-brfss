@@ -35,8 +35,8 @@ py -3.12 -m venv .venv
 
 Cuaderno que recorre todo el modelado: `notebooks/modelado_completo.ipynb` (los cuadernos por fase están en `notebooks/respaldo/`).
 
-**Estado:** modelado terminado (M0–M6). Modelo congelado: XGBoost con 10 variables y calibración de Platt.
-Pendiente: validación final (conjunto de prueba, BRFSS 2025, prediabetes y subgrupos), API y página web.
+**Estado:** modelado terminado (M0–M6). Modelo congelado: XGBoost con 13 variables (decisiones D9 y D10) y calibración de Platt.
+Validación externa con BRFSS 2025: `python -m src.validacion.externa_2025`. Pendiente: conjunto de prueba 2015, API y página web.
 
 ## Reglas del proyecto
 
