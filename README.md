@@ -24,9 +24,19 @@ py -3.12 -m venv .venv
 |---|---|---|
 | M1 Cohorte | `python -m src.data.build_cohort` | `data/processed/cohorte.parquet` |
 | M2 Particiones | `python -m src.data.split` | particiones selladas (`configs/particiones.sha256`) |
+| M3 Línea base | `python -m src.experiments.m3_linea_base` | `reports/m3_*` |
+| M4 Búsqueda (≈3 h) | `python -m src.experiments.m4_busqueda` | `reports/m4_mejores_parametros.json` (se reanuda si se interrumpe) |
+| M4 Ablación | `python -m src.experiments.m4_ablacion` | `reports/m4_ablacion.csv` |
+| M4 Importancia | `python -m src.experiments.m4_importancia` | permutación y SHAP |
+| M5 Balanceo | `python -m src.experiments.m5_balanceo` | `reports/m5_balanceo.csv` |
+| M6 Calibración | `python -m src.experiments.m6_calibracion` | `reports/m6_seleccion.json` |
+| M6 Congelar | `python -m src.experiments.m6_congelar` | `artifacts/modelo_final.joblib` |
 | Pruebas | `python -m pytest` | todas deben pasar |
 
-Las fases M3 a M6 se documentan a medida que se completan (ver `notebooks/`).
+Cuaderno que recorre todo el modelado: `notebooks/modelado_completo.ipynb` (los cuadernos por fase están en `notebooks/respaldo/`).
+
+**Estado:** modelado terminado (M0–M6). Modelo congelado: XGBoost con 10 variables y calibración de Platt.
+Pendiente: validación final (conjunto de prueba, BRFSS 2025, prediabetes y subgrupos), API y página web.
 
 ## Reglas del proyecto
 
