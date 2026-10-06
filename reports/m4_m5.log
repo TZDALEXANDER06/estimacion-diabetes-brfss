@@ -1,0 +1,50 @@
+[M-core logistica] 2.9 s
+   AP=0.3563  AUROC=0.8009  pendiente=1.00
+[M-core random_forest] 41.7 s
+   AP=0.3823  AUROC=0.8078  pendiente=1.01
+[M-core xgboost] 31.7 s
+   AP=0.3863  AUROC=0.8101  pendiente=0.99
+[M-risk logistica] 5.3 s
+   AP=0.3610  AUROC=0.8042  pendiente=1.00
+[M-risk random_forest] 49.6 s
+   AP=0.3884  AUROC=0.8120  pendiente=1.04
+[M-risk xgboost] 25.9 s
+   AP=0.3912  AUROC=0.8136  pendiente=0.99
+[M-clin logistica] 5.7 s
+   AP=0.3726  AUROC=0.8107  pendiente=1.00
+[M-clin random_forest] 33.2 s
+   AP=0.4016  AUROC=0.8179  pendiente=1.06
+[M-clin xgboost] 34.2 s
+   AP=0.4044  AUROC=0.8199  pendiente=0.99
+[M-full logistica] 8.4 s
+   AP=0.4142  AUROC=0.8341  pendiente=1.00
+[M-full random_forest] 58.5 s
+   AP=0.4420  AUROC=0.8408  pendiente=1.04
+[M-full xgboost] 38.2 s
+   AP=0.4473  AUROC=0.8437  pendiente=1.00
+[M-full-sin-consecuencias logistica] 7.0 s
+   AP=0.3841  AUROC=0.8170  pendiente=1.00
+[M-full-sin-consecuencias random_forest] 49.6 s
+   AP=0.4119  AUROC=0.8239  pendiente=1.04
+[M-full-sin-consecuencias xgboost] 41.0 s
+   AP=0.4168  AUROC=0.8267  pendiente=0.99
+M-risk logistica listo
+M-risk xgboost listo
+M-full logistica listo
+M-full xgboost listo
+[logistica sin_correccion] 1.6 s
+   AP=0.3588 prob_media=0.133 intercepto=-0.00 brier=0.0990
+[logistica pesos_de_clase] 1.6 s
+   AP=0.3582 prob_media=0.398 intercepto=-1.89 brier=0.1863
+[logistica sobremuestreo_aleatorio] 2.2 s
+   AP=0.3582 prob_media=0.397 intercepto=-1.89 brier=0.1862
+[logistica smote_nc] 162.8 s
+   AP=0.3576 prob_media=0.395 intercepto=-1.89 brier=0.1858
+[xgboost sin_correccion] 23.5 s
+   AP=0.3897 prob_media=0.133 intercepto=-0.00 brier=0.0966
+[xgboost pesos_de_clase] 23.4 s
+   AP=0.3899 prob_media=0.389 intercepto=-1.87 brier=0.1836
+[xgboost sobremuestreo_aleatorio] 35.8 s
+   AP=0.3897 prob_media=0.388 intercepto=-1.86 brier=0.1833
+[xgboost smote_nc] 198.2 s
+   AP=0.3697 prob_media=0.323 intercepto=-1.52 brier=0.1533
