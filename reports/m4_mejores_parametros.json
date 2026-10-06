@@ -1,0 +1,70 @@
+{
+  "logistica": {
+    "M-risk": {
+      "params": {
+        "C": 0.0745934328572655
+      },
+      "log_loss": 0.3217467491843181,
+      "ap": 0.3609943036029639
+    },
+    "M-full": {
+      "params": {
+        "C": 0.0745934328572655
+      },
+      "log_loss": 0.3040201550076607,
+      "ap": 0.4141505973120849
+    }
+  },
+  "xgboost": {
+    "M-risk": {
+      "params": {
+        "colsample_bytree": 0.7669644012595116,
+        "learning_rate": 0.03649631783860979,
+        "max_depth": 4,
+        "min_child_weight": 2.8689532665702178,
+        "n_estimators": 763,
+        "reg_lambda": 7.688106801474955,
+        "subsample": 0.7292811728083021
+      },
+      "log_loss": 0.31425435543060304,
+      "ap": 0.3911748275763629
+    },
+    "M-full": {
+      "params": {
+        "colsample_bytree": 0.7669644012595116,
+        "learning_rate": 0.03649631783860979,
+        "max_depth": 4,
+        "min_child_weight": 2.8689532665702178,
+        "n_estimators": 763,
+        "reg_lambda": 7.688106801474955,
+        "subsample": 0.7292811728083021
+      },
+      "log_loss": 0.2952406644821167,
+      "ap": 0.44727866963248275
+    }
+  },
+  "random_forest": {
+    "M-risk": {
+      "params": {
+        "max_depth": 12,
+        "max_features": 0.3,
+        "max_samples": 0.5,
+        "min_samples_leaf": 11,
+        "n_estimators": 493
+      },
+      "log_loss": 0.3153046338345467,
+      "ap": 0.3884073603469518
+    },
+    "M-full": {
+      "params": {
+        "max_depth": 16,
+        "max_features": 0.3,
+        "max_samples": 0.7,
+        "min_samples_leaf": 18,
+        "n_estimators": 252
+      },
+      "log_loss": 0.2973972346949051,
+      "ap": 0.441991634183581
+    }
+  }
+}
