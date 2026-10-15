@@ -62,19 +62,25 @@ def metricas_corte(y, p, t) -> dict:
             "marcados": float(yh.mean())}
 
 
-def main() -> None:
+def cargar_2025() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Columnas crudas de BRFSS 2025 y las variables del modelo recodificadas con las reglas de 2015."""
     origen, sub = CFG["origen"], CFG["subgrupos"]
     cols = list(dict.fromkeys([CFG["objetivo"], CFG["peso"], *origen.values(), *sub.values()]))
     partes = [b[cols] for b in pd.read_sas(RAIZ / CFG["xpt"], format="xport", chunksize=50_000, encoding="latin-1")]
     raw = pd.concat(partes, ignore_index=True)
+    reglas = variables()["features"]
+    return raw, pd.DataFrame({f: recodificar(raw[o], reglas[f]) for f, o in origen.items()})
+
+
+def main() -> None:
+    origen, sub = CFG["origen"], CFG["subgrupos"]
+    raw, X = cargar_2025()
 
     cb = frecuencias_codebook([CFG["objetivo"], *origen.values()])
     chequeo = cb.merge(frecuencias_xpt(raw, cb), on=["variable", "valor"])
     chequeo["coincide"] = chequeo.frecuencia_codebook == chequeo.frecuencia_xpt
     guardar_tabla(chequeo, "v2025_verificacion_codebook")
 
-    reglas = variables()["features"]
-    X = pd.DataFrame({f: recodificar(raw[o], reglas[f]) for f, o in origen.items()})
     cod = raw[CFG["objetivo"]]
     pred = PredictorDiabetes.cargar()
     modelo = cod.isin([1, 3]).to_numpy()

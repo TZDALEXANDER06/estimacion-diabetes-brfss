@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import ruta
+from src.eval.metrics import _sigmoide, logit
 
 
 class PredictorDiabetes:
@@ -28,6 +29,9 @@ class PredictorDiabetes:
         cruda = self.a["modelo"].predict_proba(X)[:, 1]
         p = self.a["calibrador"].predict(cruda)
         _, p0, p1 = self.a["venn_abers"].predict_intervalo(cruda)
+        delta = self.a.get("ajuste_intercepto", 0.0)   # decision D11: actualizacion para 2025 (0 = modelo original)
+        if delta:
+            p, p0, p1 = (_sigmoide(logit(v) + delta) for v in (p, p0, p1))
         tb, ta = self.a["umbral_bajo"], self.a["umbral_alto"]
         cruza = ((p0 < tb) & (p1 >= tb)) | ((p0 < ta) & (p1 >= ta))
         nivel = np.where(p < tb, "bajo", np.where(p >= ta, "elevado", "no_concluyente"))

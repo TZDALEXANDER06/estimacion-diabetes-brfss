@@ -1,0 +1,23 @@
+{
+  "creado": "2026-10-14T22:54:33",
+  "base": {
+    "artefacto": "modelo_final.joblib",
+    "sha256": "c8315a112c63f3246d4358fc0cc8b5c92c0bdcf8bd9d38b355af007780be0ed6"
+  },
+  "sha256": "8920ef3d5e6e6530f73f91dee031569f66d0e4f53f0c4bca8e88233ddda1cbf9",
+  "n_mitad_a": 171269,
+  "n_mitad_b": 171270,
+  "delta": 0.15939222497992658,
+  "delta_ic95": [
+    0.14495074965826188,
+    0.17454321861162125
+  ],
+  "factor_de_odds": 1.1727978570966024,
+  "umbral_bajo_2025": 0.08111049751360716,
+  "umbral_alto_2025": 0.3254062548711664,
+  "umbral_bajo_2015": 0.07533751094429988,
+  "umbral_alto_2015": 0.2909239624739206,
+  "metodo": "Recalibracion global (intercepto, pendiente fija en 1) con la mitad A de BRFSS 2025; cortes rederivados con el criterio de D7 en la mitad A; evaluado en la mitad B.",
+  "uso_previsto": "Version del modelo para la aplicacion web: probabilidades ajustadas a la prevalencia de 2025.",
+  "decision": "D11"
+}

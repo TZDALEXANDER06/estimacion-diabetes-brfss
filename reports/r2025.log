@@ -1,0 +1,31 @@
+{
+  "n_mitad_a": 171269,
+  "n_mitad_b": 171270,
+  "delta": 0.15939222497992658,
+  "delta_ic95": [
+    0.14495074965826188,
+    0.17454321861162125
+  ],
+  "factor_de_odds": 1.1727978570966024,
+  "umbral_bajo_2025": 0.08111049751360716,
+  "umbral_alto_2025": 0.3254062548711664,
+  "umbral_bajo_2015": 0.07533751094429988,
+  "umbral_alto_2015": 0.2909239624739206
+}
+                              0                     1                     2
+variante               original  ajustado_cortes_2015  ajustado_cortes_2025
+ap                       0.3993                0.3993                0.3993
+auroc                    0.8026                0.8026                0.8026
+brier                    0.1082                0.1079                0.1079
+pendiente                0.9275                0.9275                0.9275
+intercepto               0.1637                0.0044                0.0044
+prevalencia_ponderada    0.1283                0.1283                0.1283
+prob_media_ponderada     0.1123                0.1258                0.1258
+corte_bajo               0.0753                0.0753                0.0811
+sensibilidad_bajo        0.8891                0.9077                0.8987
+vpn_bajo                  0.965                0.9686                0.9669
+corte_alto               0.2909                0.2909                0.3254
+especificidad_alto       0.9005                0.8726                0.9009
+precision_alto           0.4219                0.3987                0.4223
+pct_nivel_bajo           0.4799                0.4451                 0.463
+pct_nivel_elevado        0.1461                0.1798                0.1456
