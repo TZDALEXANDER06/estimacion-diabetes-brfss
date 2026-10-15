@@ -36,12 +36,14 @@ py -3.12 -m venv .venv
 Cuaderno que recorre todo el modelado: `notebooks/modelado_completo.ipynb` (los cuadernos por fase están en `notebooks/respaldo/`).
 
 **Estado:** modelado terminado (M0–M6). Modelo congelado: XGBoost con 13 variables (decisiones D9 y D10) y calibración de Platt.
-Validación externa con BRFSS 2025: `python -m src.validacion.externa_2025`. Pendiente: conjunto de prueba 2015, API y página web.
+Evaluación final en el conjunto de prueba 2015 (ya ejecutada una vez; no se repite): `python -m src.validacion.prueba_2015`.
+Validación externa con BRFSS 2025: `python -m src.validacion.externa_2025`. Pendiente: API y página web.
 
 ## Reglas del proyecto
 
-- **El conjunto de prueba esta sellado.** Solo se abre una vez, con el modelo congelado, mediante
-  `src.data.load.cargar_prueba(confirmo_apertura_unica=True, motivo=...)`, que deja registro.
+- **El conjunto de prueba se abre una sola vez**, con el modelo congelado, mediante
+  `src.data.load.cargar_prueba(confirmo_apertura_unica=True, motivo=...)`, que deja registro en
+  `reports/acceso_prueba.log`. Ya se abrió (14-10-2026); el script de evaluación se niega a correr de nuevo.
 - Todo analisis exploratorio se hace **solo sobre el conjunto de desarrollo**.
 - Los datos (`data/`) y los artefactos pesados no se suben a Git: se regeneran con los comandos anteriores.
 - Las decisiones metodologicas se registran en `docs/decisiones/`.
