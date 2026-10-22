@@ -1,0 +1,53 @@
+{
+  "creado": "2026-10-21T22:34:25",
+  "git_commit": "9cdcecd6504a939d1f7d6eb198e591e527e0d5c5",
+  "decision": "D12",
+  "seleccion_heredada": {
+    "grupo": "M-desplegado",
+    "modelo": "xgboost",
+    "metodo_calibracion": "platt"
+  },
+  "hiperparametros": {
+    "colsample_bytree": 0.7669644012595116,
+    "learning_rate": 0.03649631783860979,
+    "max_depth": 4,
+    "min_child_weight": 2.8689532665702178,
+    "n_estimators": 763,
+    "reg_lambda": 7.688106801474955,
+    "subsample": 0.7292811728083021
+  },
+  "variables": [
+    "edad_grupo",
+    "sexo_mujer",
+    "imc",
+    "hipertension",
+    "colesterol_alto",
+    "actividad_fisica",
+    "tabaquismo",
+    "alcohol_elevado",
+    "frutas_diarias",
+    "verduras_diarias",
+    "acv",
+    "cardiopatia",
+    "educacion"
+  ],
+  "n_entrenamiento": 429360,
+  "entorno": {
+    "python": "3.12.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "venn-abers": "1.5.4",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3"
+  },
+  "uso_contraindicado": "Diagnostico medico; decisiones clinicas; poblaciones fuera de EE. UU. sin revalidacion.",
+  "sha256": "729e6c138f00069f83b235ba6f5796cda44110fd694396cc100a46d6ed8fac7a",
+  "base": {
+    "artefacto": "modelo_final_100.joblib",
+    "sha256": "b34bbe11ad16d415429a2306f23948244ccfb8182fb44c5908c9d5bb0120a1e9"
+  },
+  "ajuste_intercepto": 0.15776170064856854,
+  "umbral_bajo": 0.08138472306790967,
+  "umbral_alto": 0.3253879115815917,
+  "uso_previsto": "Version para la aplicacion web: modelo del 100 % con probabilidades ajustadas a 2025."
+}

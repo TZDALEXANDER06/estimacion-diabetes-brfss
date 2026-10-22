@@ -38,7 +38,8 @@ Cuaderno que recorre todo el modelado: `notebooks/modelado_completo.ipynb` (los 
 **Estado:** modelado terminado (M0–M6). Modelo congelado: XGBoost con 13 variables (decisiones D9 y D10) y calibración de Platt.
 Evaluación final en el conjunto de prueba 2015 (ya ejecutada una vez; no se repite): `python -m src.validacion.prueba_2015`.
 Validación externa con BRFSS 2025: `python -m src.validacion.externa_2025`.
-Ajuste del intercepto para 2025 (decisión D11; artefacto `artifacts/modelo_final_2025.joblib`, el que usará la web): `python -m src.validacion.recalibracion_2025`. Pendiente: API y página web.
+Ajuste del intercepto para 2025 (decisión D11): `python -m src.validacion.recalibracion_2025`.
+Reentrenamiento final con el 100 % de 2015 y ajuste para 2025 (decisión D12; artefacto `artifacts/modelo_final_100_2025.joblib`, el que usará la web): `python -m src.experiments.m7_reentrenar_100`. Pendiente: API y página web.
 
 ## Reglas del proyecto
 

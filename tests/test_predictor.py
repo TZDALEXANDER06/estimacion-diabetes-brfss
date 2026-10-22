@@ -39,6 +39,24 @@ def test_ajuste_de_intercepto_desplaza_en_escala_logit():
     assert (np.argsort(r0["probabilidad"].to_numpy()) == np.argsort(r1["probabilidad"].to_numpy())).all()
 
 
+def test_modelo_100_para_la_web_es_coherente_con_el_evaluado():
+    """D12: el modelo reentrenado con el 100 % usa las mismas variables y casi las mismas probabilidades."""
+    from src.data.load import cargar_desarrollo
+    from src.models.predictor import PredictorDiabetes
+
+    ruta_web = ruta("artefactos") / "modelo_final_100_2025.joblib"
+    if not ruta_web.exists():
+        pytest.skip("ejecute python -m src.experiments.m7_reentrenar_100")
+    web, evaluado = PredictorDiabetes.cargar(ruta_web), PredictorDiabetes.cargar()
+    assert web.variables == evaluado.variables
+    assert 0 < web.a["umbral_bajo"] < web.a["umbral_alto"] < 1
+    X, _, _ = cargar_desarrollo("M-desplegado")
+    muestra = X.sample(2000, random_state=2)
+    p_web = web.predecir(muestra)["probabilidad"].to_numpy()
+    p_eval = evaluado.predecir(muestra)["probabilidad"].to_numpy()
+    assert np.corrcoef(p_web, p_eval)[0, 1] > 0.98
+
+
 def test_umbrales_ordenados():
     from src.models.predictor import PredictorDiabetes
 

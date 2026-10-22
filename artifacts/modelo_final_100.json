@@ -1,0 +1,71 @@
+{
+  "creado": "2026-10-21T22:34:25",
+  "git_commit": "9cdcecd6504a939d1f7d6eb198e591e527e0d5c5",
+  "decision": "D12",
+  "seleccion_heredada": {
+    "grupo": "M-desplegado",
+    "modelo": "xgboost",
+    "metodo_calibracion": "platt"
+  },
+  "hiperparametros": {
+    "colsample_bytree": 0.7669644012595116,
+    "learning_rate": 0.03649631783860979,
+    "max_depth": 4,
+    "min_child_weight": 2.8689532665702178,
+    "n_estimators": 763,
+    "reg_lambda": 7.688106801474955,
+    "subsample": 0.7292811728083021
+  },
+  "variables": [
+    "edad_grupo",
+    "sexo_mujer",
+    "imc",
+    "hipertension",
+    "colesterol_alto",
+    "actividad_fisica",
+    "tabaquismo",
+    "alcohol_elevado",
+    "frutas_diarias",
+    "verduras_diarias",
+    "acv",
+    "cardiopatia",
+    "educacion"
+  ],
+  "n_entrenamiento": 429360,
+  "entorno": {
+    "python": "3.12.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "venn-abers": "1.5.4",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3"
+  },
+  "uso_contraindicado": "Diagnostico medico; decisiones clinicas; poblaciones fuera de EE. UU. sin revalidacion.",
+  "sha256": "b34bbe11ad16d415429a2306f23948244ccfb8182fb44c5908c9d5bb0120a1e9",
+  "metricas_oof_100": {
+    "n": 429360,
+    "prevalencia": 0.13335196571641514,
+    "prob_media": 0.13335196571641514,
+    "ap": 0.4081609865697233,
+    "auroc": 0.8220717200979728,
+    "brier": 0.09493826029016315,
+    "bss": 0.17851603439214847,
+    "log_loss": 0.3092300178031596,
+    "pendiente": 1.0,
+    "intercepto": 2.5836268330306617e-17,
+    "prevalencia_ponderada": 0.10775246044995393,
+    "media_ponderada_probabilidades": 0.10462661774720924,
+    "cumple_calibracion": true,
+    "sens_espec_umbral_bajo": [
+      0.9000104792510829,
+      0.5566911401113667
+    ],
+    "sens_espec_umbral_alto": [
+      0.46068534302081876,
+      0.9000010749682884
+    ]
+  },
+  "umbral_bajo": 0.07534426925835698,
+  "umbral_alto": 0.2919637006263355,
+  "estado": "Entrenado con el 100 % de BRFSS 2015 despues de la evaluacion unica en el conjunto de prueba."
+}

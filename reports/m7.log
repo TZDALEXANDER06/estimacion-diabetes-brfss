@@ -1,0 +1,65 @@
+{
+  "n_entrenamiento": 429360,
+  "metricas_oof_100": {
+    "n": 429360,
+    "prevalencia": 0.13335196571641514,
+    "prob_media": 0.13335196571641514,
+    "ap": 0.4081609865697233,
+    "auroc": 0.8220717200979728,
+    "brier": 0.09493826029016315,
+    "bss": 0.17851603439214847,
+    "log_loss": 0.3092300178031596,
+    "pendiente": 1.0,
+    "intercepto": 2.5836268330306617e-17,
+    "prevalencia_ponderada": 0.10775246044995393,
+    "media_ponderada_probabilidades": 0.10462661774720924,
+    "cumple_calibracion": true,
+    "sens_espec_umbral_bajo": [
+      0.9000104792510829,
+      0.5566911401113667
+    ],
+    "sens_espec_umbral_alto": [
+      0.46068534302081876,
+      0.9000010749682884
+    ]
+  },
+  "cortes_2015": [
+    0.07534426925835698,
+    0.2919637006263355
+  ],
+  "metricas_2025_sin_ajuste": {
+    "n": 342539,
+    "prevalencia": 0.15130247942570044,
+    "prob_media": 0.13518405861627716,
+    "ap": 0.39947153890557485,
+    "auroc": 0.802671169497227,
+    "brier": 0.1081481564893056,
+    "bss": 0.15779048733952727,
+    "log_loss": 0.34668992580651237,
+    "pendiente": 0.9247364261187039,
+    "intercepto": 0.16004914628496822
+  },
+  "delta_2025": 0.15776170064856854,
+  "cortes_2025": [
+    0.08138472306790967,
+    0.3253879115815917
+  ]
+}
+                                     0              1
+modelo                 85 % (anterior)  100 % (nuevo)
+delta                           0.1594         0.1578
+ap                              0.3993         0.3992
+auroc                           0.8026         0.8027
+brier                           0.1079         0.1079
+pendiente                       0.9275         0.9257
+intercepto                      0.0044         0.0046
+prevalencia_ponderada           0.1283         0.1283
+prob_media_ponderada            0.1258         0.1258
+corte_bajo                      0.0811         0.0814
+sensibilidad_bajo               0.8987         0.8991
+vpn_bajo                        0.9669         0.9671
+corte_alto                      0.3254         0.3254
+especificidad_alto              0.9009         0.9008
+precision_alto                  0.4223         0.4229
+pct_nivel_bajo                   0.463         0.4636
+pct_nivel_elevado               0.1456         0.1459
