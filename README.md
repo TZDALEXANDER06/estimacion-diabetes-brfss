@@ -39,7 +39,22 @@ Cuaderno que recorre todo el modelado: `notebooks/modelado_completo.ipynb` (los 
 Evaluación final en el conjunto de prueba 2015 (ya ejecutada una vez; no se repite): `python -m src.validacion.prueba_2015`.
 Validación externa con BRFSS 2025: `python -m src.validacion.externa_2025`.
 Ajuste del intercepto para 2025 (decisión D11): `python -m src.validacion.recalibracion_2025`.
-Reentrenamiento final con el 100 % de 2015 y ajuste para 2025 (decisión D12; artefacto `artifacts/modelo_final_100_2025.joblib`, el que usará la web): `python -m src.experiments.m7_reentrenar_100`. Pendiente: API y página web.
+Reentrenamiento final con el 100 % de 2015 y ajuste para 2025 (decisión D12; artefacto `artifacts/modelo_final_100_2025.joblib`, el que usará la web): `python -m src.experiments.m7_reentrenar_100`. Pendiente: página web.
+
+## API (FastAPI)
+
+| Comando | Resultado |
+|---|---|
+| `uvicorn api.main:app --reload` | API en `http://127.0.0.1:8000` (documentación interactiva en `/docs`) |
+| `python -m pytest tests/test_api.py` | Pruebas de la API |
+
+- `GET /salud`: estado y modelo cargado.
+- `GET /modelo`: ficha del modelo (variables, cortes, ajuste de 2025, población de referencia).
+- `POST /prediccion`: recibe las 13 respuestas del formulario y devuelve el nivel, la probabilidad, el intervalo, la
+  frecuencia natural, los factores (TreeSHAP) y el aviso de que no es un diagnóstico. No guarda las respuestas.
+- Variables de entorno opcionales: `DIABETES_MODELO` (ruta de otro artefacto) y `DIABETES_ORIGENES` (orígenes CORS
+  permitidos, separados por coma; por defecto `*`).
+- Regla de nivel no concluyente: decisión D13.
 
 ## Reglas del proyecto
 

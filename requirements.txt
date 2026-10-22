@@ -16,3 +16,8 @@ jupyterlab==4.6.4
 ipykernel==7.4.0
 nbformat==5.11.1
 nbconvert==7.17.1
+# API
+fastapi==0.159.1
+uvicorn==0.54.0
+pydantic==2.14.1
+httpx==0.28.1

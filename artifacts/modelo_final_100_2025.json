@@ -1,6 +1,6 @@
 {
-  "creado": "2026-10-21T22:34:25",
-  "git_commit": "9cdcecd6504a939d1f7d6eb198e591e527e0d5c5",
+  "creado": "2026-10-22T07:48:19",
+  "git_commit": "4c58867a6d1fd70140ff4c0b5c7a3f9150a4220b",
   "decision": "D12",
   "seleccion_heredada": {
     "grupo": "M-desplegado",
@@ -41,10 +41,10 @@
     "numpy": "2.5.3"
   },
   "uso_contraindicado": "Diagnostico medico; decisiones clinicas; poblaciones fuera de EE. UU. sin revalidacion.",
-  "sha256": "729e6c138f00069f83b235ba6f5796cda44110fd694396cc100a46d6ed8fac7a",
+  "sha256": "e899570266229fc2c3dc46b3fc305938f762136c59734d1241b821bd09ed0b9b",
   "base": {
     "artefacto": "modelo_final_100.joblib",
-    "sha256": "b34bbe11ad16d415429a2306f23948244ccfb8182fb44c5908c9d5bb0120a1e9"
+    "sha256": "a9e0e7c9fff854d301b00f602070226100923cefef41ef3db4ab990962fb1c33"
   },
   "ajuste_intercepto": 0.15776170064856854,
   "umbral_bajo": 0.08138472306790967,

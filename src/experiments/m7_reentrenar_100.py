@@ -37,11 +37,16 @@ from src.utils import guardar_tabla, sha256_archivo
 from src.validacion.externa_2025 import CFG, cargar_2025
 from src.validacion.recalibracion_2025 import SEMILLA, desplazar, evaluar
 
+# Decision D13: un intervalo Venn-Abers es "amplio" si mide mas de 5 puntos porcentuales. El criterio anterior
+# (percentil 95 de los anchos) marcaba como no concluyente a 1 de cada 3 personas con probabilidad > 50 %, cuyos
+# intervalos miden solo 0,1-0,2 puntos. La regla de "el intervalo cruza un corte" no cambia.
+ANCHO_AMPLIO = 0.05
+
 
 def entrenar_100(sel: dict):
     Xd, yd, wd = cargar_desarrollo(sel["grupo"])
     Xp, yp, wp = cargar_prueba(sel["grupo"], confirmo_apertura_unica=True,
-                               motivo="Reentrenamiento final con el 100 % (D12); la evaluacion unica ya se hizo")
+                               motivo="Reentrenamiento final con el 100 % (D12/D13); la evaluacion unica ya se hizo")
     X, y, w = pd.concat([Xd, Xp]), pd.concat([yd, yp]), pd.concat([wd, wp])
     params = mejores_parametros(sel["modelo"], sel["grupo"])
     base = crear_modelo(sel["modelo"], list(X.columns), params)
@@ -53,7 +58,7 @@ def entrenar_100(sel: dict):
     tb, ta = umbral_bajo(y, p, 0.90), umbral_alto(y, p, 0.90)
     modelo = crear_modelo(sel["modelo"], list(X.columns), params).fit(X, y)
     artefacto = {"modelo": modelo, "calibrador": calibrador, "venn_abers": venn_abers, "variables": list(X.columns),
-                 "umbral_bajo": tb, "umbral_alto": ta, "ancho_intervalo_max": float(np.nanquantile(p1 - p0, 0.95))}
+                 "umbral_bajo": tb, "umbral_alto": ta, "ancho_intervalo_max": ANCHO_AMPLIO}
     metricas = resumen(y, p)
     metricas.update({"prevalencia_ponderada": float(np.average(y, weights=w)),
                      "media_ponderada_probabilidades": float(np.average(p, weights=w)),
