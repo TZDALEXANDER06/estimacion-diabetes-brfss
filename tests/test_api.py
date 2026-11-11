@@ -113,3 +113,13 @@ def test_tiempo_de_respuesta(cliente):
     for _ in range(20):
         cliente.post("/prediccion", json=BASE)
     assert (time.perf_counter() - inicio) / 20 < 0.5
+
+
+def test_sirve_la_pagina_web_sin_tapar_la_api(cliente):
+    from api.main import CARPETA_WEB
+    if not (CARPETA_WEB / "index.html").exists():
+        pytest.skip("no esta la carpeta web")
+    r = cliente.get("/")
+    assert r.status_code == 200 and "panel-calcular" in r.text and "no es un diagnóstico" in r.text.lower()
+    assert cliente.get("/salud").json()["estado"] == "ok"
+    assert cliente.post("/prediccion", json=BASE).status_code == 200
