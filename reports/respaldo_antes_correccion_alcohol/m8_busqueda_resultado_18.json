@@ -1,0 +1,377 @@
+{
+ "elegido": {
+  "preguntas": 18,
+  "bloques": [
+   "edad",
+   "sexo",
+   "raza",
+   "imc",
+   "hipertension",
+   "med_presion",
+   "colesterol",
+   "control_colesterol",
+   "salud_general",
+   "renal",
+   "vacuna_neumonia",
+   "empleo",
+   "dificultad_caminar",
+   "cardiopatia",
+   "alcohol_semanal"
+  ]
+ },
+ "preguntas": [
+  "AGE",
+  "BPHIGH4",
+  "BPMEDS",
+  "CHCKIDNY",
+  "CHOLCHK",
+  "CVDCRHD4",
+  "CVDINFR4",
+  "DIFFWALK",
+  "EMPLOY1",
+  "GENHLTH",
+  "HEIGHT3",
+  "HISPANC3",
+  "MRACE1",
+  "PNEUVAC3",
+  "SEX",
+  "TOLDHI2",
+  "TRAGOS_POR_SEMANA",
+  "WEIGHT2"
+ ],
+ "config": {
+  "max_depth": 5,
+  "learning_rate": 0.02,
+  "min_child_weight": 3,
+  "subsample": 0.7,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 8,
+  "n_estimators": 874,
+  "ap": 0.47431006678269133
+ },
+ "ajuste": [
+  {
+   "max_depth": 4,
+   "learning_rate": 0.04,
+   "min_child_weight": 3,
+   "subsample": 0.75,
+   "colsample_bytree": 0.75,
+   "reg_lambda": 8,
+   "n_estimators": 724,
+   "ap": 0.47370311289195716
+  },
+  {
+   "max_depth": 5,
+   "learning_rate": 0.04,
+   "min_child_weight": 3,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8,
+   "reg_lambda": 5,
+   "n_estimators": 412,
+   "ap": 0.47379258489693976
+  },
+  {
+   "max_depth": 6,
+   "learning_rate": 0.03,
+   "min_child_weight": 5,
+   "subsample": 0.8,
+   "colsample_bytree": 0.7,
+   "reg_lambda": 5,
+   "n_estimators": 467,
+   "ap": 0.4737133155600008
+  },
+  {
+   "max_depth": 6,
+   "learning_rate": 0.05,
+   "min_child_weight": 10,
+   "subsample": 0.8,
+   "colsample_bytree": 0.8,
+   "reg_lambda": 10,
+   "n_estimators": 267,
+   "ap": 0.473402032787454
+  },
+  {
+   "max_depth": 7,
+   "learning_rate": 0.03,
+   "min_child_weight": 10,
+   "subsample": 0.8,
+   "colsample_bytree": 0.7,
+   "reg_lambda": 10,
+   "n_estimators": 397,
+   "ap": 0.4731884062296559
+  },
+  {
+   "max_depth": 5,
+   "learning_rate": 0.02,
+   "min_child_weight": 3,
+   "subsample": 0.7,
+   "colsample_bytree": 0.8,
+   "reg_lambda": 8,
+   "n_estimators": 874,
+   "ap": 0.47431006678269133
+  },
+  {
+   "max_depth": 8,
+   "learning_rate": 0.03,
+   "min_child_weight": 20,
+   "subsample": 0.8,
+   "colsample_bytree": 0.6,
+   "reg_lambda": 10,
+   "n_estimators": 341,
+   "ap": 0.4731820207460868
+  },
+  {
+   "max_depth": 4,
+   "learning_rate": 0.06,
+   "min_child_weight": 1,
+   "subsample": 0.9,
+   "colsample_bytree": 0.9,
+   "reg_lambda": 2,
+   "n_estimators": 418,
+   "ap": 0.4733388349107801
+  }
+ ],
+ "finales": [
+  {
+   "modelo": "18 preguntas (prevalencia real)",
+   "real": {
+    "ap": 0.47524231369551373,
+    "auroc": 0.8555845821905395,
+    "brier": 0.08866920788238684,
+    "pendiente": 1.0002013760409256,
+    "intercepto": 2.8145823508787783e-06,
+    "prob_media": 0.13335281282233677
+   },
+   "cortes_real": [
+    {
+     "criterio": "recall 0.90",
+     "corte": 0.08289802923207172,
+     "recall": 0.9000164379058108,
+     "precision": 0.2733302964687089,
+     "especificidad": 0.6318197339133954,
+     "f1": 0.41931639232054224,
+     "exactitud": 0.6675845855390787
+    },
+    {
+     "criterio": "recall 0.80",
+     "corte": 0.1447017253958056,
+     "recall": 0.8000123284293581,
+     "precision": 0.3300723132613874,
+     "especificidad": 0.7501517604208823,
+     "f1": 0.4673312248315099,
+     "exactitud": 0.7568008198248556
+    },
+    {
+     "criterio": "recall 0.70",
+     "corte": 0.20096152842124188,
+     "recall": 0.7000082189529054,
+     "precision": 0.37773170271978357,
+     "especificidad": 0.8225572895588831,
+     "f1": 0.49068479536796317,
+     "exactitud": 0.8062149957803132
+    },
+    {
+     "criterio": "máximo F1",
+     "corte": 0.24992714640170793,
+     "recall": 0.6139968767978959,
+     "precision": 0.41682824422156817,
+     "especificidad": 0.8678198350870093,
+     "f1": 0.49655607899831333,
+     "exactitud": 0.8339717664595184
+    },
+    {
+     "criterio": "recall = precisión",
+     "corte": 0.33185846316832907,
+     "recall": 0.4803361551738309,
+     "precision": 0.4803361551738309,
+     "especificidad": 0.920038066572238,
+     "f1": 0.4803361551738309,
+     "exactitud": 0.8614024704347921
+    }
+   ],
+   "ambos_80_real": false,
+   "balanceado": {
+    "ap": 0.8349527683496696,
+    "auroc": 0.8554470240870105
+   },
+   "cortes_balanceado": [
+    {
+     "criterio": "recall 0.90",
+     "corte": 0.08289802923207172,
+     "recall": 0.9000164379058108,
+     "precision": 0.7113947898395374,
+     "especificidad": 0.6348730171776116,
+     "f1": 0.79466618287373,
+     "exactitud": 0.7674447275417112
+    },
+    {
+     "criterio": "recall 0.80",
+     "corte": 0.1447017253958056,
+     "recall": 0.8000123284293581,
+     "precision": 0.7642855740729835,
+     "especificidad": 0.7532670337798965,
+     "f1": 0.7817409723825682,
+     "exactitud": 0.7766396811046272
+    },
+    {
+     "criterio": "recall 0.70",
+     "corte": 0.20096152842124188,
+     "recall": 0.7000082189529054,
+     "precision": 0.7999248632275939,
+     "especificidad": 0.8249157557327197,
+     "f1": 0.7466386140241297,
+     "exactitud": 0.7624619873428126
+    },
+    {
+     "criterio": "máximo F1",
+     "corte": 0.09625701201916892,
+     "recall": 0.8796950768472097,
+     "precision": 0.7250050802682382,
+     "especificidad": 0.6663310594230295,
+     "f1": 0.7948941700705533,
+     "exactitud": 0.7730130681351196
+    },
+    {
+     "criterio": "recall = precisión",
+     "corte": 0.15950827897736028,
+     "recall": 0.774430837511301,
+     "precision": 0.774430837511301,
+     "especificidad": 0.774430837511301,
+     "f1": 0.774430837511301,
+     "exactitud": 0.774430837511301
+    }
+   ],
+   "ambos_80_balanceado": false,
+   "prob_media_sin_calibrar": 0.1333171358541109
+  },
+  {
+   "modelo": "18 preguntas (submuestreo 50/50)",
+   "real": {
+    "ap": 0.47119069715866685,
+    "auroc": 0.8547961894013231,
+    "brier": 0.08893991068133261,
+    "pendiente": 0.9995467426206521,
+    "intercepto": 0.0009599878650812034,
+    "prob_media": 0.1332678496715187
+   },
+   "cortes_real": [
+    {
+     "criterio": "recall 0.90",
+     "corte": 0.08311020063828703,
+     "recall": 0.9000164379058108,
+     "precision": 0.2732365196995783,
+     "especificidad": 0.6316458417644678,
+     "f1": 0.4192060332286961,
+     "exactitud": 0.667433882440623
+    },
+    {
+     "criterio": "recall 0.80",
+     "corte": 0.14615768276262164,
+     "recall": 0.8000123284293581,
+     "precision": 0.3291514849225203,
+     "especificidad": 0.7491084075273169,
+     "f1": 0.46640751810346376,
+     "exactitud": 0.7558966012341214
+    },
+    {
+     "criterio": "recall 0.70",
+     "corte": 0.20346160217134363,
+     "recall": 0.7000082189529054,
+     "precision": 0.3762756792577866,
+     "especificidad": 0.8214538648320518,
+     "f1": 0.4894546290443078,
+     "exactitud": 0.8052587161192034
+    },
+    {
+     "criterio": "máximo F1",
+     "corte": 0.2621373502059109,
+     "recall": 0.5972507602531437,
+     "precision": 0.42297729918509896,
+     "especificidad": 0.8746300839740996,
+     "f1": 0.495229495348758,
+     "exactitud": 0.8376407018928309
+    },
+    {
+     "criterio": "recall = precisión",
+     "corte": 0.33242456353101113,
+     "recall": 0.4780759431248459,
+     "precision": 0.4780759431248459,
+     "especificidad": 0.9196902822743829,
+     "f1": 0.4780759431248459,
+     "exactitud": 0.8607996580409694
+    }
+   ],
+   "ambos_80_real": false,
+   "balanceado": {
+    "ap": 0.8333498044093437,
+    "auroc": 0.8546533967516485
+   },
+   "cortes_balanceado": [
+    {
+     "criterio": "recall 0.90",
+     "corte": 0.08311020063828703,
+     "recall": 0.9000164379058108,
+     "precision": 0.7109790936242046,
+     "especificidad": 0.6341333114161256,
+     "f1": 0.7944067612173092,
+     "exactitud": 0.7670748746609682
+    },
+    {
+     "criterio": "recall 0.80",
+     "corte": 0.14615768276262164,
+     "recall": 0.8000123284293581,
+     "precision": 0.7632667463880339,
+     "especificidad": 0.7518698117859784,
+     "f1": 0.7812076766420208,
+     "exactitud": 0.7759410701076683
+    },
+    {
+     "criterio": "recall 0.70",
+     "corte": 0.20346160217134363,
+     "recall": 0.7000082189529054,
+     "precision": 0.7982193064667291,
+     "especificidad": 0.8230459439467411,
+     "f1": 0.7458948198099575,
+     "exactitud": 0.7615270814498233
+    },
+    {
+     "criterio": "máximo F1",
+     "corte": 0.09782658917558856,
+     "recall": 0.8782567600887647,
+     "precision": 0.7261314215819517,
+     "especificidad": 0.6687556505301224,
+     "f1": 0.7949819588587583,
+     "exactitud": 0.7735062053094436
+    },
+    {
+     "criterio": "recall = precisión",
+     "corte": 0.1620158796623108,
+     "recall": 0.7732596367222816,
+     "precision": 0.7732596367222816,
+     "especificidad": 0.7732596367222816,
+     "f1": 0.7732596367222816,
+     "exactitud": 0.7732596367222816
+    }
+   ],
+   "ambos_80_balanceado": false,
+   "prob_media_sin_calibrar": 0.35801349453320414
+  }
+ ],
+ "importancia_pct": {
+  "med_presion": 45.9,
+  "hipertension": 11.6,
+  "salud_general": 9.8,
+  "control_colesterol": 5.4,
+  "empleo": 4.1,
+  "raza": 4.0,
+  "vacuna_neumonia": 3.2,
+  "colesterol": 2.9,
+  "edad": 2.4,
+  "imc": 2.4,
+  "dificultad_caminar": 2.2,
+  "renal": 2.0,
+  "cardiopatia": 1.5,
+  "alcohol_semanal": 1.4,
+  "sexo": 1.0
+ }
+}

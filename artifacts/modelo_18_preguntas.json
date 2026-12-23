@@ -1,0 +1,80 @@
+{
+  "creado": "2026-12-14T00:42:48",
+  "git_commit": "7b3a4defc9cf66fba89e7b1d3c777e5be422b747",
+  "decision": "D14",
+  "preguntas": 18,
+  "variables": [
+    "edad",
+    "mujer",
+    "raza_1",
+    "raza_2",
+    "raza_3",
+    "raza_4",
+    "raza_5",
+    "imc",
+    "hipertension",
+    "med_presion",
+    "colesterol",
+    "control_colesterol",
+    "salud_general",
+    "renal",
+    "vacuna_neumonia",
+    "empleo_1",
+    "empleo_2",
+    "empleo_3",
+    "empleo_4",
+    "empleo_5",
+    "empleo_6",
+    "empleo_7",
+    "empleo_8",
+    "dificultad_caminar",
+    "cardiopatia",
+    "alcohol_semana"
+  ],
+  "hiperparametros": {
+    "max_depth": 5,
+    "learning_rate": 0.02,
+    "min_child_weight": 3,
+    "subsample": 0.7,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 8,
+    "n_estimators": 874
+  },
+  "n_entrenamiento": 429360,
+  "entorno": {
+    "python": "3.12.6",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "venn-abers": "1.5.4",
+    "pandas": "3.0.6",
+    "numpy": "2.5.3"
+  },
+  "uso_contraindicado": "Diagnostico medico; decisiones clinicas; poblaciones fuera de EE. UU. sin revalidacion.",
+  "advertencia": "Incluye preguntas de tratamiento y control medico; reconoce mejor a quien ya es paciente que a quien tiene riesgo sin diagnostico.",
+  "sha256": "5325e36ce228b8708ec6a646538563d62b1473a7bff7ac985a269118f8854471",
+  "metricas_oof_2015": {
+    "n": 429360,
+    "prevalencia": 0.13335196571641514,
+    "prob_media": 0.13335196571641514,
+    "ap": 0.4782432672463295,
+    "auroc": 0.8576710892509102,
+    "brier": 0.0882985804521696,
+    "bss": 0.23596800904400117,
+    "log_loss": 0.2851665102580238,
+    "pendiente": 0.9999999999999999,
+    "intercepto": 4.73665863104148e-17,
+    "prevalencia_ponderada": 0.10775246044995394,
+    "media_ponderada_probabilidades": 0.10516655130060502,
+    "cumple_calibracion": true,
+    "sens_espec_umbral_bajo": [
+      0.9000104792510829,
+      0.6366042826736611
+    ],
+    "sens_espec_umbral_alto": [
+      0.5420043314237809,
+      0.9000010749682884
+    ]
+  },
+  "umbral_bajo": 0.08342682259080357,
+  "umbral_alto": 0.29701181893272316
+}

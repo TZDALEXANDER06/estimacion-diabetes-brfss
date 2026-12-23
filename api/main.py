@@ -14,16 +14,19 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from api import servicio
+from api import servicio, servicio18
 from api.esquemas import Entrada, Resultado
+from api.esquemas18 import Entrada18, Idioma
 from src.config import RAIZ
 
-CARPETA_WEB = Path(os.environ.get("DIABETES_WEB", RAIZ.parent / "web"))
+CARPETA_WEB = Path(os.environ.get("DIABETES_WEB", RAIZ / "web" if (RAIZ / "web").is_dir() else RAIZ.parent / "web"))
 
 
 @asynccontextmanager
 async def ciclo_de_vida(app: FastAPI):
     servicio.predictor()   # el modelo se carga una sola vez al iniciar
+    if servicio18.ruta_modelo().exists():
+        servicio18.predictor()
     yield
 
 
@@ -38,7 +41,7 @@ app.add_middleware(CORSMiddleware,
 
 @app.get("/salud")
 def salud() -> dict:
-    return {"estado": "ok", "modelo": servicio.ruta_modelo().name}
+    return {"estado": "ok", "modelo": servicio.ruta_modelo().name, "modelo_v2": servicio18.ruta_modelo().name}
 
 
 @app.get("/modelo")
@@ -55,6 +58,18 @@ def modelo() -> dict:
 @app.post("/prediccion", response_model=Resultado)
 def prediccion(entrada: Entrada) -> Resultado:
     return servicio.estimar(entrada)
+
+
+# Version 2: modelo de 18 preguntas (decision D14), con textos en espanol o ingles (?idioma=es|en).
+# La version 1 se conserva sin cambios: es la que se evaluo en el proyecto de titulacion.
+@app.get("/v2/modelo")
+def modelo_v2(idioma: Idioma = Idioma.es) -> dict:
+    return servicio18.ficha(idioma.value)
+
+
+@app.post("/v2/prediccion", response_model=Resultado)
+def prediccion_v2(entrada: Entrada18, idioma: Idioma = Idioma.es) -> Resultado:
+    return servicio18.estimar(entrada, idioma.value)
 
 
 # La pagina web (landing y calculadora) se sirve desde la misma API. Se monta al final para que las rutas de la API

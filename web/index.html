@@ -1,0 +1,1521 @@
+<!doctype html>
+<html lang="es" class="ml-lock">
+<head>
+<meta charset="utf-8">
+<meta name="ml-api" content="">
+<meta name="description" content="Estima la probabilidad de diabetes declarada con un modelo de aprendizaje automático calibrado y explicable (BRFSS). No es un diagnóstico médico.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estimación de probabilidad de diabetes — BRFSS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath fill-rule='evenodd' d='M12 2.2c3.9 4.7 6.9 8.6 6.9 12.3a6.9 6.9 0 0 1-13.8 0C5.1 10.8 8.1 6.9 12 2.2Zm-2.6 9.4c-.9 1.3-1.4 2.5-1.4 3.6 0 .9.3 1.7.8 2.3.3.3.8.3 1-.1.2-.3.2-.6 0-.9-.3-.4-.4-.8-.4-1.3 0-.8.3-1.6.9-2.6.2-.3.1-.8-.3-1-.2-.1-.5 0-.6 0Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900&family=Instrument+Serif:ital@1&display=swap">
+<style>
+html, body { background: #000000 !important; color: #ffffff; }
+:root {
+  --bg: #000000;
+  --text: #ffffff;
+  --muted: #9a9a9a;
+  --stat: #d8d8d8;
+  --icon: #e8e8e8;
+  --border: rgba(255, 255, 255, 0.16);
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --metal-000: #050505;
+  --metal-100: #2a2a2a;
+  --metal-200: #4a4a4a;
+  --metal-hover-000: #111111;
+  --metal-hover-100: #3a3a3a;
+  --metal-hover-200: #6a6a6a;
+  --metal-edge: rgba(198, 198, 198, 0.55);
+  --metal-edge-hover: rgba(235, 235, 235, 0.9);
+  --metal-ink: #f3f3f3;
+  --chrome-000: #ffffff;
+  --chrome-100: #e7e7e7;
+  --chrome-200: #cfcfcf;
+  --chrome-hover-100: #f3f6ff;
+  --chrome-hover-200: #d5def2;
+  --chrome-ink: #111111;
+  --badge-000: #7d7d7d;
+  --badge-ink: #f2f2f2;
+  --focus: #bad0ff;
+  --risk-low: #9cc2ff;
+  --risk-mid: #e8c26a;
+  --risk-high: #f26b1d;
+  --scrim: rgba(8, 8, 8, 0.42);
+  --shadow-chrome: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-chrome-hover: inset 0 1px 0 #ffffff, 0 0 22px rgba(186, 208, 255, 0.35), 0 8px 18px rgba(255, 255, 255, 0.12);
+  --shadow-chrome-hero-hover: inset 0 1px 0 #ffffff, 0 0 26px rgba(186, 208, 255, 0.4), 0 8px 18px rgba(255, 255, 255, 0.14);
+  --shadow-ghost: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-ghost-hover: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 20px rgba(170, 200, 255, 0.22);
+  --shadow-ghost-hero-hover: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 24px rgba(170, 200, 255, 0.28);
+  --shadow-metal-hover: 0 0 18px rgba(200, 210, 230, 0.18);
+  --space-header-y: 22px;
+  --space-header-x: 40px;
+  --space-stats-x: 72px;
+  --space-stats-y: 36px;
+  --space-hero-gap: 85px;
+  --gap-nav: 8px;
+  --gap-logo: 9px;
+  --gap-actions: 10px;
+  --gap-stat: 14px;
+  --space-lede-mt: 18px;
+  --space-badge-mb: 22px;
+  --space-actions-mt: 26px;
+  --radius-badge: 5px;
+  --radius-btn: 6px;
+  --radius-pill: 7px;
+  --radius-menu-link: 10px;
+  --fs-h1: 48px;
+  --fs-lede: 15.5px;
+  --fs-logo: 15.5px;
+  --fs-nav: 14px;
+  --fs-btn: 13.5px;
+  --fs-badge: 12.5px;
+  --fs-stat: 13.5px;
+  --size-nav-h: 40px;
+  --size-btn-h: 40px;
+  --size-hero-btn-h: 42px;
+  --size-logo-mark: 22px;
+  --size-icon: 20px;
+  --size-burger: 42px;
+  --size-copy-max: 860px;
+  --size-lede-max: 470px;
+  --blur-glass: 16px;
+  --blur-menu: 24px;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", "Times New Roman", Times, serif;
+}
+
+/* Componentes. Los valores vienen de tokens.json (--<nombre>); aquí solo viven
+   las reglas, los degradados que combinan tokens y la escala responsiva. */
+
+html, body { background: var(--bg, #000000); color: var(--text, #ffffff); }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility; overflow-x: hidden; position: relative;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- Logotipo ---------- */
+.ml-logo {
+  display: inline-flex; align-items: center; gap: var(--gap-logo); justify-self: start;
+  font-size: var(--fs-logo); font-weight: 600; letter-spacing: -0.03em; color: var(--text);
+}
+.ml-logo svg { width: var(--size-logo-mark); height: var(--size-logo-mark); flex: none; }
+.ml-logo-suffix { font-weight: 400; }
+
+/* ---------- Pastilla metálica (navegación) ---------- */
+.ml-nav { display: flex; align-items: center; gap: var(--gap-nav); justify-self: center; }
+.ml-nav-pill {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  height: var(--size-nav-h); padding: 0 var(--ml-nav-pad, 18px); border-radius: var(--radius-pill); overflow: hidden;
+  border: 1px solid var(--metal-edge);
+  background: linear-gradient(105deg, var(--metal-000) 0%, var(--metal-100) 48%, var(--metal-200) 100%);
+  color: var(--metal-ink); font-size: var(--fs-nav); font-weight: 400; letter-spacing: -0.01em; white-space: nowrap;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.ml-nav-pill::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform 0.6s ease;
+}
+.ml-nav-pill:hover {
+  border-color: var(--metal-edge-hover);
+  background: linear-gradient(105deg, var(--metal-hover-000) 0%, var(--metal-hover-100) 45%, var(--metal-hover-200) 100%);
+  box-shadow: var(--shadow-metal-hover);
+}
+.ml-nav-pill:hover::before { transform: translateX(120%); }
+
+/* ---------- Botones: lenguaje de vidrio líquido ---------- */
+.ml-btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: var(--size-btn-h); padding: 0 var(--ml-btn-pad, 16px); border-radius: var(--radius-btn);
+  font-size: var(--fs-btn); font-weight: 500; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; cursor: pointer;
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease, filter 0.35s ease;
+}
+.ml-btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 48%, transparent 76%);
+  transform: translateX(-130%); transition: transform 0.65s ease;
+}
+.ml-btn:hover::after { transform: translateX(130%); }
+
+.ml-btn--solid {
+  background: linear-gradient(180deg, var(--chrome-000) 0%, var(--chrome-100) 48%, var(--chrome-200) 100%);
+  color: var(--chrome-ink); border: 1px solid var(--chrome-000); box-shadow: var(--shadow-chrome);
+}
+.ml-btn--solid:hover {
+  background: linear-gradient(180deg, var(--chrome-000) 0%, var(--chrome-hover-100) 42%, var(--chrome-hover-200) 100%);
+  border-color: var(--chrome-hover-100); box-shadow: var(--shadow-chrome-hover);
+}
+.ml-btn--ghost {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.45) 50%, rgba(160, 175, 200, 0.08));
+  color: var(--text); border: 1px solid rgba(198, 198, 198, 0.45); box-shadow: var(--shadow-ghost);
+}
+.ml-btn--ghost:hover {
+  background: linear-gradient(135deg, rgba(210, 225, 255, 0.18), rgba(0, 0, 0, 0.35) 48%, rgba(180, 195, 220, 0.16));
+  border-color: rgba(220, 230, 255, 0.75); box-shadow: var(--shadow-ghost-hover);
+}
+/* Botones del héroe: un poco más altos y más vidrio. */
+.ml-btn--hero { height: var(--size-hero-btn-h); padding: 0 var(--ml-hero-btn-pad, 18px); }
+.ml-btn--hero.ml-btn--solid:hover { box-shadow: var(--shadow-chrome-hero-hover); }
+.ml-btn--hero.ml-btn--ghost {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(0, 0, 0, 0.5) 46%, rgba(150, 170, 200, 0.1));
+  border: 1px solid var(--metal-edge);
+  -webkit-backdrop-filter: blur(var(--blur-glass)); backdrop-filter: blur(var(--blur-glass));
+}
+.ml-btn--hero.ml-btn--ghost:hover { border-color: rgba(220, 230, 255, 0.8); box-shadow: var(--shadow-ghost-hero-hover); }
+
+/* ---------- Insignia ---------- */
+.ml-badge {
+  display: inline-flex; align-items: center; gap: var(--gap-nav);
+  padding: 9px 15px; border: 0; border-radius: var(--radius-badge);
+  background: linear-gradient(90deg, var(--badge-000) 0%, var(--metal-100) 52%, var(--metal-000) 100%);
+  color: var(--badge-ink); font-size: var(--fs-badge); font-weight: 400; letter-spacing: -0.01em; line-height: 1;
+}
+.ml-badge-star { width: 18px; height: 20px; flex: none; fill: #ffffff; filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45)); }
+
+/* ---------- Titular ---------- */
+.ml-headline {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  font-size: var(--fs-h1); font-weight: 500; letter-spacing: -0.045em; line-height: 1.12; color: var(--text);
+}
+.ml-headline-line { display: block; overflow: hidden; padding: 0.06em 0.15em 0.14em; }
+.ml-headline-line > span { display: block; }
+.ml-headline em {
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+  font-size: 1.08em; letter-spacing: -0.03em; color: #ffffff;
+  /* Plata como las pastillas; la franja clara del centro barre la palabra una vez al entrar. */
+  background: linear-gradient(110deg, #ffffff 0%, #d9e2f2 30%, #ffffff 45%, #9fb0cc 70%, #d9e2f2 100%);
+  background-size: 250% 100%; background-position: 0% 0;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  padding-right: 0.08em; margin-right: -0.08em; /* evita que la cursiva se corte por la derecha */
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.65));
+}
+.ml-lede {
+  max-width: var(--size-lede-max); color: var(--muted);
+  font-size: var(--fs-lede); font-weight: 400; line-height: 1.55; letter-spacing: -0.015em;
+}
+
+/* ---------- Cifras ---------- */
+.ml-stats { display: flex; align-items: center; justify-content: space-between; gap: 24px; color: var(--stat); }
+.ml-stat {
+  display: inline-flex; align-items: center; gap: var(--gap-stat);
+  font-size: var(--fs-stat); letter-spacing: -0.015em; white-space: nowrap; color: var(--stat);
+}
+.ml-stat svg { width: var(--size-icon); height: var(--size-icon); flex: none; color: var(--icon); }
+
+/* ---------- Nivel de probabilidad (adición: resultado del modelo) ---------- */
+.ml-risk {
+  display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px 0 12px;
+  border: 1px solid var(--border-soft); border-radius: var(--radius-menu-link);
+  background: rgba(255, 255, 255, 0.04); color: var(--text);
+  font-size: var(--fs-btn); letter-spacing: -0.015em; white-space: nowrap;
+}
+.ml-risk-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--muted); }
+.ml-risk--low .ml-risk-dot { background: var(--risk-low); }
+.ml-risk--mid .ml-risk-dot { background: var(--risk-mid); }
+.ml-risk--high .ml-risk-dot { background: var(--risk-high); }
+.ml-risk-word { font-weight: 500; }
+.ml-risk-value { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- Botón de menú ---------- */
+.ml-burger {
+  display: none; place-items: center; align-content: center; gap: 5px; position: relative; z-index: 60;
+  width: var(--size-burger); height: var(--size-burger); border-radius: var(--radius-btn);
+  border: 1px solid var(--border); background: rgba(8, 8, 8, 0.55); cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.ml-burger span {
+  display: block; width: 16px; height: 1.5px; border-radius: 1px; background: #ffffff;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.ml-burger:hover { border-color: rgba(255, 255, 255, 0.32); background: rgba(255, 255, 255, 0.05); }
+body.menu-open .ml-burger span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+body.menu-open .ml-burger span:nth-child(2) { opacity: 0; }
+body.menu-open .ml-burger span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+/* ---------- Página (héroe de una sola pantalla) ---------- */
+.ml-grain {
+  position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.ml-hero-photo {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 100%, rgba(255, 255, 255, 0.07), rgba(0, 0, 0, 0) 60%), var(--bg);
+}
+.ml-hero-photo video { width: 100%; height: 100%; object-fit: cover; opacity: 1; display: block; }
+.ml-page {
+  position: relative; z-index: 1; display: grid; grid-template-rows: auto 1fr auto;
+  min-height: 100vh; min-height: 100dvh;
+}
+.ml-header {
+  position: relative; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: var(--space-header-y) var(--space-header-x) 10px;
+}
+.ml-header-cta { justify-self: end; }
+.ml-hero { display: flex; align-items: flex-end; justify-content: center; padding: 8px 24px var(--space-hero-gap); min-height: 0; }
+.ml-hero-copy {
+  position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center;
+  max-width: var(--size-copy-max); width: 100%;
+}
+.ml-hero-copy .ml-badge { margin-bottom: var(--space-badge-mb); }
+.ml-hero-copy .ml-lede { margin-top: var(--space-lede-mt); }
+.ml-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap-actions); margin-top: var(--space-actions-mt); }
+.ml-page .ml-stats {
+  padding: 0 var(--space-stats-x) var(--space-stats-y);
+  padding-bottom: max(var(--space-stats-y), env(safe-area-inset-bottom));
+}
+.ml-menu-backdrop { display: none; }
+
+/* ---------- Entrada ---------- */
+.appear {
+  opacity: 1;
+  animation-duration: 1.05s; animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); animation-delay: var(--d, 0.08s);
+}
+.appear--scale { animation-name: in-scale; }
+.appear--soft { animation-name: in-soft; }
+.appear--mask { animation-name: in-mask; }
+.appear--pop { animation-name: in-pop; }
+.appear--btn { animation-name: in-btn; }
+.appear--side { animation-name: in-side; }
+.appear--stat { animation-name: in-stat; }
+.ml-lede.appear { animation-duration: 1.25s; }
+.ml-hero-photo { animation: in-fade 1.4s ease both; }
+.ml-badge-star { animation: in-star 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both; }
+.ml-headline em { animation: in-em 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both, em-shine 1.6s ease-in-out 1.5s both; }
+.appear.is-in, .ml-hero-photo.is-in { animation: none; opacity: 1; transform: none; clip-path: none; filter: none; }
+
+@keyframes in-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes in-scale { from { opacity: 0; transform: scale(0.84); } to { opacity: 1; transform: scale(1); } }
+@keyframes in-soft { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes in-mask { from { opacity: 0; transform: translateY(40%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes in-pop { 0% { opacity: 0; transform: scale(0.9); } 70% { opacity: 1; transform: scale(1.03); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes in-btn { from { opacity: 0; transform: translateY(18px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes in-side { from { opacity: 0; transform: translateX(22px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes in-stat { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes in-star { 0% { opacity: 0; transform: scale(0.2) rotate(-50deg); } 65% { opacity: 1; transform: scale(1.2) rotate(8deg); } 100% { opacity: 1; transform: none; } }
+@keyframes in-em {
+  from { opacity: 0.35; filter: blur(4px) drop-shadow(0 2px 14px rgba(0, 0, 0, 0.65)); }
+  to { opacity: 1; filter: blur(0) drop-shadow(0 2px 14px rgba(0, 0, 0, 0.65)); }
+}
+@keyframes em-shine { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .appear, .ml-hero-photo, .ml-badge-star { opacity: 1; transform: none; clip-path: none; filter: none; }
+  .ml-headline em { opacity: 1; filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.65)); }
+}
+
+/* ---------- Escala responsiva ---------- */
+@media (min-width: 1600px) {
+  :root {
+    --fs-logo: 17px; --size-logo-mark: 24px; --fs-nav: 15px; --size-nav-h: 44px; --fs-btn: 15px; --size-btn-h: 44px;
+    --size-hero-btn-h: 48px; --fs-h1: 64px; --fs-lede: 18px; --fs-badge: 13.5px; --fs-stat: 15px;
+    --space-header-y: 28px; --space-header-x: 64px; --space-stats-x: 96px; --space-stats-y: 44px;
+    --size-copy-max: 980px; --size-lede-max: 540px; --ml-nav-pad: 20px;
+    --space-badge-mb: 26px; --space-lede-mt: 22px; --space-actions-mt: 30px; --gap-actions: 12px; --size-icon: 22px;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --fs-logo: 18px; --size-logo-mark: 26px; --fs-nav: 16px; --size-nav-h: 48px; --fs-btn: 16px; --size-btn-h: 48px;
+    --size-hero-btn-h: 52px; --fs-h1: 76px; --fs-lede: 20px; --fs-badge: 14.5px; --fs-stat: 16px;
+    --space-header-y: 32px; --space-header-x: 80px; --space-stats-x: 120px; --space-stats-y: 52px;
+    --size-copy-max: 1120px; --size-lede-max: 620px; --gap-nav: 10px; --ml-nav-pad: 22px; --ml-btn-pad: 22px; --ml-hero-btn-pad: 22px;
+  }
+  .ml-badge { padding: 10px 15px; }
+}
+@media (min-width: 2560px) {
+  :root { --fs-h1: 88px; --fs-lede: 22px; --space-header-x: 120px; --space-stats-x: 160px; --size-copy-max: 1280px; --size-lede-max: 680px; }
+}
+@media (min-width: 1280px) and (max-width: 1599px) {
+  :root { --fs-h1: 54px; --fs-lede: 16px; --space-header-x: 48px; --space-stats-x: 80px; --size-copy-max: 900px; }
+}
+@media (min-width: 901px) and (max-width: 1279px) {
+  :root {
+    --fs-logo: 15px; --fs-nav: 13px; --size-nav-h: 36px; --fs-btn: 13px; --size-btn-h: 38px; --size-hero-btn-h: 40px;
+    --fs-h1: 42px; --fs-lede: 15px; --fs-badge: 12px; --fs-stat: 12.5px;
+    --space-header-y: 16px; --space-header-x: 28px; --space-stats-x: 36px; --space-stats-y: 28px; --space-hero-gap: 64px;
+    --size-copy-max: 760px; --size-lede-max: 440px; --ml-nav-pad: 14px;
+    --space-badge-mb: 16px; --space-lede-mt: 14px; --space-actions-mt: 20px;
+  }
+}
+@media (min-width: 901px) and (max-height: 850px) {
+  :root { --space-header-y: 14px; --space-stats-y: 24px; --space-hero-gap: 48px; --fs-h1: 40px; --space-badge-mb: 12px; --space-lede-mt: 12px; --space-actions-mt: 16px; }
+}
+@media (min-width: 901px) and (max-height: 720px) {
+  :root { --fs-h1: 34px; --fs-lede: 14px; --space-hero-gap: 32px; --space-stats-y: 18px; --size-nav-h: 30px; --size-btn-h: 34px; --size-hero-btn-h: 36px; --space-badge-mb: 8px; }
+}
+/* Escritorio: una sola pantalla, sin desplazamiento (solo en la página, no en los componentes sueltos). */
+@media (min-width: 901px) {
+  html.ml-lock, html.ml-lock body { height: 100%; overflow: hidden; }
+  html.ml-lock .ml-page { height: 100vh; height: 100dvh; overflow: hidden; }
+}
+
+/* Móvil */
+@media (max-width: 900px) {
+  :root {
+    --fs-logo: 16px; --fs-btn: 15px; --size-btn-h: 46px; --size-hero-btn-h: 48px; --fs-h1: 36px; --fs-lede: 16.5px;
+    --fs-badge: 13.5px; --fs-stat: 15px; --space-header-y: 16px; --space-header-x: 18px;
+    --space-stats-x: 20px; --space-stats-y: 28px; --space-hero-gap: 36px;
+  }
+  html, body { height: auto; overflow-y: auto; }
+  .ml-header {
+    grid-template-columns: 1fr auto auto; gap: 8px;
+    padding-top: max(var(--space-header-y), env(safe-area-inset-top));
+    padding-left: max(var(--space-header-x), env(safe-area-inset-left));
+    padding-right: max(var(--space-header-x), env(safe-area-inset-right));
+  }
+  .ml-header .ml-logo, .ml-header-cta, .ml-burger { position: relative; z-index: 80; }
+  .ml-burger { display: grid; }
+  .ml-menu-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 40; background: var(--scrim);
+    opacity: 0; visibility: hidden; transition: opacity 0.28s ease, visibility 0.28s ease, backdrop-filter 0.28s ease;
+  }
+  body.menu-open .ml-menu-backdrop {
+    opacity: 1; visibility: visible;
+    -webkit-backdrop-filter: blur(var(--blur-menu)); backdrop-filter: blur(var(--blur-menu));
+  }
+  .ml-header .ml-nav {
+    position: fixed; inset: 0; z-index: 45; background: transparent; justify-self: stretch;
+    flex-direction: column; justify-content: center; align-items: stretch; gap: 12px;
+    padding: 96px 22px 32px; padding-top: max(96px, calc(env(safe-area-inset-top) + 88px));
+    opacity: 0; visibility: hidden; transition: opacity 0.28s ease, visibility 0.28s ease;
+  }
+  body.menu-open .ml-header .ml-nav { opacity: 1; visibility: visible; }
+  .ml-header .ml-nav-pill { width: 100%; height: 56px; font-size: 19px; border-radius: var(--radius-menu-link); }
+  body.menu-open { overflow: hidden; }
+  .ml-hero { padding: 20px 20px 64px; align-items: flex-end; }
+  .ml-hero-copy, .ml-lede { max-width: 100%; }
+  .ml-page .ml-stats { flex-direction: column; justify-content: center; gap: 16px; }
+  .ml-page .ml-stat { white-space: normal; }
+  /* Solo en móvil: velo para que el titular se lea sobre las zonas claras del video. */
+  .ml-hero-photo::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.6) 40%, rgba(0, 0, 0, 0.78) 100%);
+  }
+}
+@media (max-width: 560px) {
+  :root { --fs-h1: 34px; --fs-lede: 16px; --space-header-x: 16px; }
+  .ml-hero-actions { flex-direction: column; width: 100%; }
+  .ml-hero-actions .ml-btn { width: 100%; }
+}
+
+/* ---------- Paneles: calculadora y secciones (mismo lenguaje de vidrio y metal) ---------- */
+.ml-panel {
+  position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 24px;
+  opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.ml-panel.is-open { opacity: 1; visibility: visible; }
+.ml-panel[hidden] { display: none; }
+.ml-panel-scrim {
+  position: absolute; inset: 0; background: var(--scrim);
+  -webkit-backdrop-filter: blur(var(--blur-menu)); backdrop-filter: blur(var(--blur-menu));
+}
+.ml-sheet {
+  position: relative; width: min(780px, 100%); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--border); border-radius: 14px; padding: 26px 30px 30px;
+  background: linear-gradient(160deg, rgba(30, 30, 30, 0.94), rgba(6, 6, 6, 0.96) 60%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateY(16px) scale(0.985); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ml-panel.is-open .ml-sheet { transform: none; }
+.ml-sheet--wide { width: min(940px, 100%); }
+.ml-sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 6px; }
+.ml-kicker { color: var(--muted); font-size: 12.5px; letter-spacing: 0.02em; text-transform: uppercase; }
+.ml-sheet-title { font-size: 30px; font-weight: 500; letter-spacing: -0.045em; line-height: 1.15; margin-top: 4px; }
+.ml-sheet-title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.08em; color: #dfe6f3; }
+.ml-close {
+  flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--radius-btn);
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); color: var(--text); cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+.ml-close:hover { border-color: rgba(255, 255, 255, 0.4); background: rgba(255, 255, 255, 0.08); }
+.ml-close svg { width: 16px; height: 16px; }
+.ml-sheet p, .ml-sheet li { color: var(--stat); font-size: 14.5px; line-height: 1.62; letter-spacing: -0.01em; }
+.ml-sheet p + p { margin-top: 10px; }
+.ml-sheet h3 { color: var(--text); font-size: 15.5px; font-weight: 600; letter-spacing: -0.02em; margin: 24px 0 8px; }
+.ml-sheet ul { padding-left: 18px; }
+.ml-sheet li + li { margin-top: 4px; }
+.ml-sheet strong { color: var(--text); font-weight: 600; }
+.ml-intro { margin-top: 10px; }
+
+.ml-steps-list { list-style: none; padding: 0 !important; display: grid; gap: 10px; margin-top: 14px; counter-reset: paso; }
+.ml-steps-list li {
+  counter-increment: paso; position: relative; padding: 12px 14px 12px 48px; margin: 0 !important;
+  border: 1px solid var(--border-soft); border-radius: var(--radius-menu-link); background: rgba(255, 255, 255, 0.03);
+}
+.ml-steps-list li::before {
+  content: counter(paso); position: absolute; left: 14px; top: 12px; display: grid; place-items: center;
+  width: 22px; height: 22px; border-radius: 50%; font-size: 12px; font-weight: 600; color: var(--chrome-ink);
+  background: linear-gradient(180deg, var(--chrome-000), var(--chrome-200));
+}
+.ml-steps-list b { color: var(--text); font-weight: 600; }
+
+.ml-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.ml-kpi { padding: 14px; border: 1px solid var(--border-soft); border-radius: var(--radius-menu-link); background: rgba(255, 255, 255, 0.03); }
+.ml-kpi b { display: block; font-size: 24px; font-weight: 500; letter-spacing: -0.04em; color: var(--text); font-variant-numeric: tabular-nums; }
+.ml-kpi span { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+
+.ml-table-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--border-soft); border-radius: var(--radius-menu-link); }
+.ml-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.ml-table th, .ml-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border-soft); white-space: nowrap; }
+.ml-table th { color: var(--muted); font-weight: 500; font-size: 12.5px; background: rgba(255, 255, 255, 0.03); }
+.ml-table td { color: var(--stat); }
+.ml-table tr:last-child td { border-bottom: 0; }
+.ml-table .is-best td { color: var(--text); background: rgba(186, 208, 255, 0.06); }
+.ml-table .is-best td:first-child { font-weight: 600; }
+.ml-cap { margin-top: 8px; color: var(--muted) !important; font-size: 12.5px !important; }
+
+.ml-faq { display: grid; gap: 8px; margin-top: 14px; }
+.ml-faq details { border: 1px solid var(--border-soft); border-radius: var(--radius-menu-link); background: rgba(255, 255, 255, 0.03); }
+.ml-faq summary {
+  list-style: none; cursor: pointer; padding: 14px 44px 14px 16px; position: relative;
+  color: var(--text); font-size: 14.5px; font-weight: 500; letter-spacing: -0.015em;
+}
+.ml-faq summary::-webkit-details-marker { display: none; }
+.ml-faq summary::after {
+  content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; margin-top: -6px;
+  border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform 0.25s ease;
+}
+.ml-faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+.ml-faq details p { padding: 0 16px 14px; }
+
+/* ---------- Calculadora ---------- */
+.ml-progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 18px 0 6px; }
+.ml-progress span { height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); transition: background 0.35s ease; }
+.ml-progress span.is-done { background: linear-gradient(90deg, var(--chrome-200), var(--chrome-000)); }
+.ml-step-name { color: var(--muted); font-size: 12.5px; margin-bottom: 18px; }
+.ml-step { display: none; }
+.ml-step.is-active { display: block; animation: in-soft 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.ml-field { margin-bottom: 22px; border: 0; }
+.ml-label { display: block; color: var(--text); font-size: 15px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 4px; }
+.ml-help { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.45; margin-bottom: 10px; }
+.ml-options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ml-option { position: relative; }
+.ml-option input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.ml-option span {
+  display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: var(--radius-pill);
+  border: 1px solid var(--border); background: rgba(255, 255, 255, 0.04); color: var(--stat);
+  font-size: 14px; letter-spacing: -0.01em; white-space: nowrap; pointer-events: none;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+.ml-option:hover span { border-color: rgba(255, 255, 255, 0.36); color: var(--text); }
+.ml-option input:checked + span {
+  background: linear-gradient(180deg, var(--chrome-000), var(--chrome-100) 48%, var(--chrome-200));
+  border-color: var(--chrome-000); color: var(--chrome-ink); box-shadow: var(--shadow-chrome);
+}
+.ml-option input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ml-numbers { display: flex; flex-wrap: wrap; gap: 14px; }
+.ml-number { display: flex; flex-direction: column; gap: 6px; }
+.ml-number label { color: var(--muted); font-size: 12.5px; }
+.ml-input-wrap { display: inline-flex; align-items: center; height: 44px; border: 1px solid var(--border); border-radius: var(--radius-btn); background: rgba(255, 255, 255, 0.04); transition: border-color 0.25s ease; }
+.ml-input-wrap:focus-within { border-color: var(--focus); }
+.ml-input-wrap input {
+  width: 96px; height: 100%; padding: 0 0 0 12px; border: 0; outline: 0; background: transparent; color: var(--text);
+  font: inherit; font-size: 16px; font-variant-numeric: tabular-nums;
+}
+.ml-input-wrap input::-webkit-outer-spin-button, .ml-input-wrap input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.ml-input-wrap input[type="number"] { -moz-appearance: textfield; }
+.ml-input-wrap em { padding: 0 12px 0 6px; color: var(--muted); font-style: normal; font-size: 13px; }
+.ml-imc { margin-top: 12px; color: var(--muted); font-size: 13px; min-height: 18px; }
+.ml-imc b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ml-error { display: none; margin-top: 8px; color: #ffb59a; font-size: 13px; }
+.ml-field.has-error .ml-error { display: block; }
+.ml-field.has-error .ml-input-wrap, .ml-field.has-error .ml-option span { border-color: rgba(242, 107, 29, 0.6); }
+.ml-privacy {
+  display: flex; gap: 10px; align-items: flex-start; margin-top: 4px; padding: 12px 14px;
+  border: 1px solid var(--border-soft); border-radius: var(--radius-menu-link); background: rgba(255, 255, 255, 0.03);
+  color: var(--muted); font-size: 12.5px; line-height: 1.5;
+}
+.ml-privacy svg { width: 18px; height: 18px; flex: none; color: var(--icon); margin-top: 1px; }
+.ml-form-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 26px; }
+.ml-form-actions .ml-btn[hidden] { display: none; }
+.ml-form-error { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-menu-link); border: 1px solid rgba(242, 107, 29, 0.45); background: rgba(242, 107, 29, 0.08); color: #ffd2c0; font-size: 13.5px; line-height: 1.5; }
+.ml-form-error[hidden] { display: none; }
+.ml-btn[aria-busy="true"] { pointer-events: none; filter: saturate(0.6) brightness(0.9); }
+
+/* ---------- Resultado ---------- */
+.ml-result[hidden] { display: none; }
+.ml-result-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 16px; }
+.ml-result-pct { font-size: 64px; font-weight: 500; letter-spacing: -0.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ml-result-pct small { font-size: 0.42em; letter-spacing: -0.02em; color: var(--muted); margin-left: 4px; }
+.ml-result-range { color: var(--muted); font-size: 12.5px; margin-top: 6px; }
+.ml-freq { margin-top: 16px; font-size: 16px !important; color: var(--text) !important; letter-spacing: -0.02em; }
+.ml-gauge { position: relative; margin: 22px 0 8px; }
+.ml-gauge-bar { display: flex; height: 10px; border-radius: 6px; overflow: hidden; }
+.ml-gauge-bar i { display: block; height: 100%; opacity: 0.75; }
+.ml-gauge-bar i:nth-child(1) { background: var(--risk-low); }
+.ml-gauge-bar i:nth-child(2) { background: var(--risk-mid); }
+.ml-gauge-bar i:nth-child(3) { background: var(--risk-high); }
+.ml-gauge-mark { position: absolute; top: -5px; left: 0; width: 4px; height: 20px; margin-left: -2px; border-radius: 2px; background: #ffffff; box-shadow: 0 0 0 2px #000, 0 0 14px rgba(255, 255, 255, 0.6); transition: left 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+.ml-gauge-labels { position: relative; height: 16px; margin-top: 8px; color: var(--muted); font-size: 12px; }
+.ml-gauge-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ml-gauge-labels span:first-child { transform: none; }
+.ml-gauge-labels span:last-child { transform: translateX(-100%); }
+.ml-message { margin-top: 14px; padding: 14px 16px; border-left: 2px solid var(--muted); background: rgba(255, 255, 255, 0.03); border-radius: 0 var(--radius-menu-link) var(--radius-menu-link) 0; }
+.ml-result--low .ml-message { border-left-color: var(--risk-low); }
+.ml-result--mid .ml-message { border-left-color: var(--risk-mid); }
+.ml-result--high .ml-message { border-left-color: var(--risk-high); }
+.ml-factors { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+.ml-factor-col { padding: 14px; border: 1px solid var(--border-soft); border-radius: var(--radius-menu-link); background: rgba(255, 255, 255, 0.03); }
+.ml-factor-col h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; letter-spacing: -0.01em; }
+.ml-factor { margin-top: 12px; }
+.ml-factor-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--stat); }
+.ml-factor-top b { color: var(--text); font-weight: 500; }
+.ml-factor-top span { color: var(--muted); text-align: right; }
+.ml-factor-bar { height: 4px; margin-top: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.ml-factor-bar i { display: block; height: 100%; border-radius: 3px; }
+.ml-factor-col--up .ml-factor-bar i { background: var(--risk-high); }
+.ml-factor-col--down .ml-factor-bar i { background: var(--risk-low); }
+.ml-empty { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.ml-warnings { margin-top: 14px; display: grid; gap: 8px; }
+.ml-warnings p { padding: 10px 12px; border-radius: var(--radius-menu-link); border: 1px solid rgba(232, 194, 106, 0.4); background: rgba(232, 194, 106, 0.07); color: #f1dca6 !important; font-size: 13px !important; margin: 0 !important; }
+.ml-disclaimer { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-soft); color: var(--muted) !important; font-size: 12.5px !important; }
+
+@media (max-width: 900px) {
+  .ml-panel { padding: 0; place-items: stretch; }
+  .ml-sheet, .ml-sheet--wide { width: 100%; max-height: none; height: 100vh; height: 100dvh; border-radius: 0; border: 0; padding: 20px 18px 28px; padding-top: max(20px, env(safe-area-inset-top)); }
+  .ml-sheet-title { font-size: 25px; }
+  .ml-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ml-factors { grid-template-columns: 1fr; }
+  .ml-result-pct { font-size: 54px; }
+}
+@media (max-width: 560px) {
+  .ml-form-actions .ml-btn { flex: 1; }
+  .ml-option span { height: 44px; }
+}
+
+body.panel-open { overflow: hidden; }
+
+/* ---------- Idioma (español / inglés) ---------- */
+html[lang="es"] [data-l="en"], html[lang="en"] [data-l="es"] { display: none !important; }
+.ml-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ml-header-end { justify-self: end; display: inline-flex; align-items: center; gap: 10px; }
+.ml-header-end .ml-header-cta { justify-self: auto; }
+.ml-lang { position: relative; display: inline-flex; align-items: center; }
+.ml-lang select {
+  -webkit-appearance: none; appearance: none; height: var(--size-nav-h); padding: 0 32px 0 14px; cursor: pointer;
+  border-radius: var(--radius-pill); border: 1px solid var(--metal-edge);
+  background: linear-gradient(105deg, var(--metal-000) 0%, var(--metal-100) 48%, var(--metal-200) 100%);
+  color: var(--metal-ink); font: inherit; font-size: var(--fs-nav); letter-spacing: -0.01em;
+}
+.ml-lang select:hover { border-color: var(--metal-edge-hover); }
+.ml-lang select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ml-lang option { color: #111111; background: #ffffff; }
+.ml-lang svg { position: absolute; right: 12px; width: 12px; height: 12px; pointer-events: none; color: var(--metal-ink); }
+.ml-field[hidden] { display: none !important; }
+@media (max-width: 900px) {
+  .ml-header-end { gap: 8px; position: relative; z-index: 80; }
+  .ml-lang select { height: 40px; padding: 0 28px 0 10px; font-size: 14px; }
+}
+@media (max-width: 420px) { .ml-header-end .ml-header-cta { display: none; } }
+</style>
+<script>
+/* Idioma antes de pintar: el guardado por la persona o el del navegador. */
+(function () {
+  var l = null;
+  try { l = localStorage.getItem("ml-idioma"); } catch (e) {}
+  if (l !== "es" && l !== "en") l = (navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es";
+  document.documentElement.lang = l;
+})();
+</script>
+</head>
+<body style="background:#000;color:#fff">
+<div class="ml-grain" aria-hidden="true"></div>
+<div class="ml-hero-photo" aria-hidden="true"><video autoplay muted loop playsinline preload="auto" poster="fondo.jpg"><source src="fondo.webm" type="video/webm"><source src="fondo.mp4" type="video/mp4"></video></div>
+
+<div class="ml-page">
+  <div class="ml-menu-backdrop" aria-hidden="true"></div>
+
+  <header class="ml-header">
+    <a class="ml-logo appear appear--scale" style="--d:.08s" href="#top" data-aria="inicio">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.2c3.9 4.7 6.9 8.6 6.9 12.3a6.9 6.9 0 0 1-13.8 0C5.1 10.8 8.1 6.9 12 2.2Zm-2.6 9.4c-.9 1.3-1.4 2.5-1.4 3.6 0 .9.3 1.7.8 2.3.3.3.8.3 1-.1.2-.3.2-.6 0-.9-.3-.4-.4-.8-.4-1.3 0-.8.3-1.6.9-2.6.2-.3.1-.8-.3-1-.2-.1-.5 0-.6 0Z"/></svg>
+    </a>
+    <nav class="ml-nav" id="site-nav" data-aria="nav">
+      <a class="ml-nav-pill appear appear--scale" style="--d:.16s" href="#metodologia"><span data-l="es">Metodología</span><span data-l="en">Methodology</span></a>
+      <a class="ml-nav-pill appear appear--soft" style="--d:.28s" href="#modelo"><span data-l="es">Modelo</span><span data-l="en">Model</span></a>
+      <a class="ml-nav-pill appear appear--scale" style="--d:.40s" href="#explicabilidad"><span data-l="es">Explicabilidad</span><span data-l="en">Explainability</span></a>
+      <a class="ml-nav-pill appear appear--soft" style="--d:.52s" href="#preguntas"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a>
+    </nav>
+    <div class="ml-header-end appear appear--scale" style="--d:.34s">
+      <label class="ml-lang">
+        <span class="ml-sr" data-l="es">Idioma</span><span class="ml-sr" data-l="en">Language</span>
+        <select id="ml-idioma">
+          <option value="es">Español</option>
+          <option value="en">English</option>
+        </select>
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>
+      </label>
+    </div>
+    <button class="ml-burger appear appear--scale" style="--d:.34s" type="button" aria-controls="site-nav" aria-expanded="false" data-aria="menu_abrir"><span></span><span></span><span></span></button>
+  </header>
+
+  <main class="ml-hero" id="top">
+    <div class="ml-hero-copy">
+      <span class="ml-badge appear appear--pop" style="--d:.22s">
+        <svg class="ml-badge-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/></svg>
+        <span data-l="es">Proyecto de integración curricular · PUCE</span><span data-l="en">Capstone project · PUCE</span>
+      </span>
+      <h1 class="ml-headline">
+        <span class="ml-headline-line"><span class="appear appear--mask" style="--d:.42s"><span data-l="es">Estima la <em>probabilidad</em> de</span><span data-l="en">Estimate your <em>probability</em> of</span></span></span>
+        <span class="ml-headline-line"><span class="appear appear--mask" style="--d:.62s"><span data-l="es">diabetes declarada en minutos.</span><span data-l="en">self-reported diabetes in minutes.</span></span></span>
+      </h1>
+      <p class="ml-lede appear appear--soft" style="--d:.82s">
+        <span data-l="es">Modelo calibrado y explicable, entrenado con 18 preguntas de la encuesta de salud BRFSS de los CDC. Te muestra tu probabilidad y qué factores pesan más. No reemplaza un diagnóstico médico.</span>
+        <span data-l="en">A calibrated, explainable model trained on 18 questions from the CDC's BRFSS health survey. It shows your probability and which factors weigh the most. It does not replace a medical diagnosis.</span>
+      </p>
+      <div class="ml-hero-actions">
+        <a class="ml-btn ml-btn--solid ml-btn--hero appear appear--btn" style="--d:.96s" href="#calcular"><span data-l="es">Calcular mi probabilidad</span><span data-l="en">Calculate my probability</span></a>
+        <a class="ml-btn ml-btn--ghost ml-btn--hero appear appear--side" style="--d:1.10s" href="#metodologia"><span data-l="es">Ver cómo funciona</span><span data-l="en">See how it works</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="ml-stats">
+    <div class="ml-stat appear appear--stat" style="--d:1.12s">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+        <rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.2" stroke-width="1.5"/>
+        <path d="M6.6 17.4C7.4 11.2 10.6 7.6 17.4 6.6" stroke-width="1.85"/>
+        <path d="M6.6 17.4 17.4 6.6" stroke-width="1.2" stroke-dasharray="1.2 2.4" opacity=".55"/>
+      </svg>
+      <span><span data-l="es">AUROC 0,86 en validación cruzada (BRFSS 2015)</span><span data-l="en">AUROC 0.86 in cross-validation (BRFSS 2015)</span></span>
+    </div>
+    <div class="ml-stat appear appear--stat" style="--d:1.28s">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="pl" x1="3" y1="2" x2="14" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff" stop-opacity=".38"/><stop offset="1" stop-color="#3a3a3a" stop-opacity=".62"/></linearGradient>
+          <linearGradient id="pr" x1="13" y1="2" x2="24" y2="22" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3a3a3a" stop-opacity=".38"/><stop offset="1" stop-color="#ffffff" stop-opacity=".62"/></linearGradient>
+        </defs>
+        <rect x="3.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pl)"/>
+        <rect x="13.4" y="2.6" width="7.2" height="18.8" rx="3.6" fill="url(#pr)"/>
+        <rect x="9.2" y="10.9" width="5.6" height="2.2" rx="1.1" fill="#4a4a4a"/>
+      </svg>
+      <span><span data-l="es">18 preguntas, sin exámenes de laboratorio</span><span data-l="en">18 questions, no lab tests</span></span>
+    </div>
+    <div class="ml-stat appear appear--stat" style="--d:1.44s">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2.4" y="2.4" width="19.2" height="19.2" rx="6.2" fill="#ffffff"/>
+        <path d="M7.7 12.3l2.9 2.9 5.7-6.1" fill="none" stroke="#111111" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span><span data-l="es">342&#8239;539 respuestas BRFSS 2025 en validación externa</span><span data-l="en">342,539 BRFSS 2025 responses in external validation</span></span>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== Calculadora ===================== -->
+<section class="ml-panel" id="panel-calcular" role="dialog" aria-modal="true" aria-labelledby="calc-title" hidden>
+  <div class="ml-panel-scrim" data-cerrar></div>
+  <div class="ml-sheet" tabindex="-1">
+    <div class="ml-sheet-head">
+      <div>
+        <p class="ml-kicker"><span data-l="es">18 preguntas · 3 minutos</span><span data-l="en">18 questions · 3 minutes</span></p>
+        <h2 class="ml-sheet-title" id="calc-title"></h2>
+      </div>
+      <button class="ml-close" type="button" data-cerrar data-aria="cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    </div>
+
+    <form class="ml-form" id="ml-form" novalidate>
+      <div class="ml-progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <p class="ml-step-name" id="ml-step-name" aria-live="polite"></p>
+      <div id="ml-steps"></div>
+      <div class="ml-form-error" id="ml-form-error" role="alert" hidden></div>
+      <div class="ml-form-actions">
+        <button class="ml-btn ml-btn--ghost" type="button" id="ml-prev"><span data-l="es">Anterior</span><span data-l="en">Back</span></button>
+        <button class="ml-btn ml-btn--solid" type="button" id="ml-next"><span data-l="es">Siguiente</span><span data-l="en">Next</span></button>
+        <button class="ml-btn ml-btn--solid" type="submit" id="ml-submit" hidden></button>
+      </div>
+    </form>
+
+    <div class="ml-result" id="ml-result" hidden aria-live="polite">
+      <div class="ml-result-top">
+        <div>
+          <span class="ml-risk" id="r-badge"><span class="ml-risk-dot"></span><span class="ml-risk-word" id="r-titulo"></span></span>
+          <div class="ml-result-pct" id="r-pct" style="margin-top:14px"></div>
+          <p class="ml-result-range" id="r-rango"></p>
+        </div>
+      </div>
+      <p class="ml-freq" id="r-freq"></p>
+      <div class="ml-gauge" aria-hidden="true">
+        <div class="ml-gauge-bar"><i id="g-low"></i><i id="g-mid"></i><i id="g-high"></i></div>
+        <span class="ml-gauge-mark" id="g-mark"></span>
+        <div class="ml-gauge-labels" id="g-labels"></div>
+      </div>
+      <p class="ml-message" id="r-mensaje"></p>
+      <h3><span data-l="es">Qué influyó en tu resultado</span><span data-l="en">What influenced your result</span></h3>
+      <p class="ml-cap" id="r-nota"></p>
+      <div class="ml-factors">
+        <div class="ml-factor-col ml-factor-col--up"><h4><span data-l="es">Aumentaron la estimación</span><span data-l="en">Increased the estimate</span></h4><div id="r-up"></div></div>
+        <div class="ml-factor-col ml-factor-col--down"><h4><span data-l="es">La disminuyeron</span><span data-l="en">Decreased it</span></h4><div id="r-down"></div></div>
+      </div>
+      <div class="ml-warnings" id="r-avisos"></div>
+      <p class="ml-disclaimer" id="r-aviso"></p>
+      <p class="ml-cap" id="r-poblacion"></p>
+      <div class="ml-form-actions">
+        <button class="ml-btn ml-btn--ghost" type="button" id="ml-editar"><span data-l="es">Editar respuestas</span><span data-l="en">Edit answers</span></button>
+        <button class="ml-btn ml-btn--solid" type="button" id="ml-nuevo"><span data-l="es">Nuevo cálculo</span><span data-l="en">New calculation</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Metodología ===================== -->
+<section class="ml-panel" id="panel-metodologia" role="dialog" aria-modal="true" aria-labelledby="met-title" hidden>
+  <div class="ml-panel-scrim" data-cerrar></div>
+  <div class="ml-sheet" tabindex="-1">
+    <div class="ml-sheet-head">
+      <div><p class="ml-kicker"><span data-l="es">Metodología</span><span data-l="en">Methodology</span></p><h2 class="ml-sheet-title" id="met-title"><span data-l="es">Cómo se construyó el <em>modelo</em></span><span data-l="en">How the <em>model</em> was built</span></h2></div>
+      <button class="ml-close" type="button" data-cerrar data-aria="cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    </div>
+    <div data-l="es">
+      <p class="ml-intro">El trabajo sigue la metodología <strong>CRISP-DM</strong> y se reporta según la guía <strong>TRIPOD+AI</strong> para modelos de predicción en salud. Cada decisión quedó documentada y puede repetirse.</p>
+      <ol class="ml-steps-list">
+        <li><b>Datos oficiales.</b> Se partió del archivo original del BRFSS 2015 de los CDC de Estados Unidos (441&#8239;456 entrevistas y 330 variables), no de una versión procesada por terceros, y se verificó cada variable contra el libro de códigos oficial.</li>
+        <li><b>Variable objetivo.</b> Diabetes declarada (sí / no) en 429&#8239;360 personas. Las personas con prediabetes no se usaron para entrenar, sino para comprobar el modelo.</li>
+        <li><b>Selección de preguntas.</b> Se partió de 42 preguntas del cuestionario y se fueron quitando las que menos aportaban por cada pregunta, con un máximo de 30. Esta versión usa las 18 de mayor peso. Incluye preguntas sobre tratamiento y control médico (medicamentos para la presión, última medición de colesterol, vacuna contra la neumonía), por lo que reconoce mejor a quienes ya están en control médico.</li>
+        <li><b>Probabilidades confiables.</b> El modelo se entrenó con la proporción real de casos, sin técnicas de balanceo, y se calibró con el método de Platt para que sus porcentajes coincidan con lo observado.</li>
+        <li><b>Validación cruzada.</b> Cada persona recibió una predicción hecha por un modelo que no la vio al entrenar (cinco partes sobre las 429&#8239;360 personas de 2015). Con esas predicciones se calcularon la calibración y los cortes.</li>
+        <li><b>Validación externa.</b> Se aplicó a la encuesta BRFSS 2025 (342&#8239;539 personas), diez años después: AUROC 0,836. Su nivel base se actualizó con un ajuste simple del intercepto para reflejar el aumento de la diabetes, y los cortes volvieron a cumplir la sensibilidad y la especificidad de 90 % (0,899 y 0,901).</li>
+        <li><b>Prueba sellada.</b> El modelo se evaluó una sola vez en un conjunto de prueba de 2015 (64&#8239;404 personas) que no se usó para elegir las preguntas: AUROC 0,857 y precisión promedio 0,473. La primera versión, de 13 variables y solo con factores de riesgo previos al diagnóstico, obtuvo AUROC 0,823 en ese mismo conjunto.</li>
+      </ol>
+    </div>
+    <div data-l="en">
+      <p class="ml-intro">The work follows the <strong>CRISP-DM</strong> methodology and is reported according to the <strong>TRIPOD+AI</strong> guideline for health prediction models. Every decision was documented and can be reproduced.</p>
+      <ol class="ml-steps-list">
+        <li><b>Official data.</b> We started from the original 2015 BRFSS file from the U.S. CDC (441,456 interviews and 330 variables), not from a third-party processed version, and checked every variable against the official codebook.</li>
+        <li><b>Target.</b> Self-reported diabetes (yes / no) in 429,360 people. People with prediabetes were not used for training, but to check the model.</li>
+        <li><b>Question selection.</b> We started from 42 survey questions and removed the ones that added the least per question, with a maximum of 30. This version uses the 18 that weigh the most. It includes questions about treatment and medical follow-up (blood pressure medication, last cholesterol check, pneumonia vaccine), so it recognizes people already under medical care better.</li>
+        <li><b>Reliable probabilities.</b> The model was trained with the real proportion of cases, without balancing techniques, and calibrated with Platt scaling so its percentages match what is observed.</li>
+        <li><b>Cross-validation.</b> Each person received a prediction from a model that did not see them during training (five folds over the 429,360 people of 2015). Calibration and cut-offs were computed from those predictions.</li>
+        <li><b>External validation.</b> The model was applied to the 2025 BRFSS survey (342,539 people), ten years later: AUROC 0.836. Its baseline was updated with a simple intercept adjustment to reflect the rise in diabetes, and the cut-offs again met 90% sensitivity and specificity (0.899 and 0.901).</li>
+        <li><b>Sealed test set.</b> The model was evaluated once on a 2015 test set (64,404 people) that was not used to choose the questions: AUROC 0.857 and average precision 0.473. The first version, with 13 variables and only risk factors prior to diagnosis, reached AUROC 0.823 on the same set.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Modelo ===================== -->
+<section class="ml-panel" id="panel-modelo" role="dialog" aria-modal="true" aria-labelledby="mod-title" hidden>
+  <div class="ml-panel-scrim" data-cerrar></div>
+  <div class="ml-sheet ml-sheet--wide" tabindex="-1">
+    <div class="ml-sheet-head">
+      <div><p class="ml-kicker"><span data-l="es">Modelo</span><span data-l="en">Model</span></p><h2 class="ml-sheet-title" id="mod-title"><span data-l="es">XGBoost <em>calibrado</em> con 18 preguntas</span><span data-l="en"><em>Calibrated</em> XGBoost with 18 questions</span></h2></div>
+      <button class="ml-close" type="button" data-cerrar data-aria="cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    </div>
+    <p class="ml-intro"><span data-l="es">XGBoost con calibración de Platt. Resultados en personas que el modelo no vio al entrenar (validación cruzada, BRFSS 2015) y en la encuesta de 2025:</span><span data-l="en">XGBoost with Platt calibration. Results on people the model did not see during training (cross-validation, BRFSS 2015) and on the 2025 survey:</span></p>
+    <div class="ml-kpis">
+      <div class="ml-kpi"><b><span data-l="es">0,858</span><span data-l="en">0.858</span></b><span><span data-l="es">AUROC: separa a quienes declaran diabetes de quienes no</span><span data-l="en">AUROC: separates people who report diabetes from those who do not</span></span></div>
+      <div class="ml-kpi"><b><span data-l="es">0,478</span><span data-l="en">0.478</span></b><span><span data-l="es">Precisión promedio (azar: 0,133)</span><span data-l="en">Average precision (chance: 0.133)</span></span></div>
+      <div class="ml-kpi"><b><span data-l="es">1,00</span><span data-l="en">1.00</span></b><span><span data-l="es">Pendiente de calibración (ideal: 1)</span><span data-l="en">Calibration slope (ideal: 1)</span></span></div>
+      <div class="ml-kpi"><b><span data-l="es">0,836</span><span data-l="en">0.836</span></b><span><span data-l="es">AUROC en BRFSS 2025, diez años después</span><span data-l="en">AUROC on BRFSS 2025, ten years later</span></span></div>
+    </div>
+    <h3><span data-l="es">Comparación de versiones</span><span data-l="en">Version comparison</span></h3>
+    <div class="ml-table-wrap"><table class="ml-table">
+      <thead><tr><th><span data-l="es">Modelo</span><span data-l="en">Model</span></th><th><span data-l="es">Preguntas</span><span data-l="en">Questions</span></th><th><span data-l="es">Precisión promedio</span><span data-l="en">Average precision</span></th><th>AUROC</th><th>Brier</th></tr></thead>
+      <tbody>
+        <tr><td><span data-l="es">Clasificador base</span><span data-l="en">Baseline classifier</span></td><td>—</td><td><span data-l="es">0,133</span><span data-l="en">0.133</span></td><td><span data-l="es">0,500</span><span data-l="en">0.500</span></td><td><span data-l="es">0,116</span><span data-l="en">0.116</span></td></tr>
+        <tr><td><span data-l="es">Versión 1: 13 factores de riesgo</span><span data-l="en">Version 1: 13 risk factors</span></td><td>22</td><td><span data-l="es">0,408</span><span data-l="en">0.408</span></td><td><span data-l="es">0,822</span><span data-l="en">0.822</span></td><td><span data-l="es">0,095</span><span data-l="en">0.095</span></td></tr>
+        <tr class="is-best"><td><span data-l="es">Versión 2: 18 preguntas (actual)</span><span data-l="en">Version 2: 18 questions (current)</span></td><td>18</td><td><span data-l="es">0,478</span><span data-l="en">0.478</span></td><td><span data-l="es">0,858</span><span data-l="en">0.858</span></td><td><span data-l="es">0,088</span><span data-l="en">0.088</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="ml-cap"><span data-l="es">Validación cruzada de cinco partes sobre BRFSS 2015. Buena parte de la mejora de la versión 2 viene de preguntas de tratamiento y control médico.</span><span data-l="en">Five-fold cross-validation on BRFSS 2015. Much of version 2's improvement comes from questions about treatment and medical follow-up.</span></p>
+    <h3><span data-l="es">Los tres niveles de resultado</span><span data-l="en">The three result levels</span></h3>
+    <p><span data-l="es">La probabilidad se compara con dos cortes que se calcularon con los datos, no a mano. El <strong>corte bajo</strong> conserva por encima de él al 90 % de las personas con diabetes declarada; el <strong>corte alto</strong> deja fuera de “alto” al 90 % de quienes no la tienen. Entre ambos queda el nivel medio.</span><span data-l="en">The probability is compared with two cut-offs computed from the data, not set by hand. The <strong>low cut-off</strong> keeps 90% of people with self-reported diabetes above it; the <strong>high cut-off</strong> keeps 90% of people without it out of “high”. The medium level lies between them.</span></p>
+    <div class="ml-table-wrap"><table class="ml-table">
+      <thead><tr><th><span data-l="es">Nivel</span><span data-l="en">Level</span></th><th><span data-l="es">Probabilidad</span><span data-l="en">Probability</span></th><th><span data-l="es">Personas en el nivel</span><span data-l="en">People in the level</span></th><th><span data-l="es">Con diabetes declarada</span><span data-l="en">With self-reported diabetes</span></th></tr></thead>
+      <tbody>
+        <tr><td><span class="ml-risk ml-risk--low"><span class="ml-risk-dot"></span><span class="ml-risk-word"><span data-l="es">Bajo</span><span data-l="en">Low</span></span></span></td><td><span data-l="es">menos de <span data-corte="bajo"></span> %</span><span data-l="en">below <span data-corte="bajo"></span>%</span></td><td><span data-l="es">51,7 %</span><span data-l="en">51.7%</span></td><td><span data-l="es">2,9 %</span><span data-l="en">2.9%</span></td></tr>
+        <tr><td><span class="ml-risk ml-risk--mid"><span class="ml-risk-dot"></span><span class="ml-risk-word"><span data-l="es">Medio</span><span data-l="en">Medium</span></span></span></td><td><span data-l="es">entre ambos cortes</span><span data-l="en">between both cut-offs</span></td><td><span data-l="es">32,6 %</span><span data-l="en">32.6%</span></td><td><span data-l="es">19,3 %</span><span data-l="en">19.3%</span></td></tr>
+        <tr><td><span class="ml-risk ml-risk--high"><span class="ml-risk-dot"></span><span class="ml-risk-word"><span data-l="es">Alto</span><span data-l="en">High</span></span></span></td><td><span data-l="es"><span data-corte="alto"></span> % o más</span><span data-l="en"><span data-corte="alto"></span>% or more</span></td><td><span data-l="es">15,7 %</span><span data-l="en">15.7%</span></td><td><span data-l="es">46,4 %</span><span data-l="en">46.4%</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="ml-cap"><span data-l="es">Distribución en la mitad de validación de BRFSS 2025, con las probabilidades ajustadas a esa encuesta.</span><span data-l="en">Distribution in the validation half of BRFSS 2025, with probabilities adjusted to that survey.</span></p>
+  </div>
+</section>
+
+<!-- ===================== Explicabilidad ===================== -->
+<section class="ml-panel" id="panel-explicabilidad" role="dialog" aria-modal="true" aria-labelledby="exp-title" hidden>
+  <div class="ml-panel-scrim" data-cerrar></div>
+  <div class="ml-sheet" tabindex="-1">
+    <div class="ml-sheet-head">
+      <div><p class="ml-kicker"><span data-l="es">Explicabilidad</span><span data-l="en">Explainability</span></p><h2 class="ml-sheet-title" id="exp-title"><span data-l="es">Por qué el modelo dice <em>lo que dice</em></span><span data-l="en">Why the model says <em>what it says</em></span></h2></div>
+      <button class="ml-close" type="button" data-cerrar data-aria="cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    </div>
+    <div data-l="es">
+      <p class="ml-intro">Cada resultado viene con los factores que más lo movieron: el modelo mide cuánto subió o bajó tu probabilidad cada una de tus respuestas, comparada con la de una persona promedio de los datos.</p>
+      <h3>Lo que más pesa en el modelo</h3>
+      <p>Tres variables concentran casi el 60 % del peso del modelo: <strong>tomar medicamento para la presión (28 %)</strong>, la <strong>salud general percibida (20 %)</strong> y el <strong>IMC (12 %)</strong>. Les siguen la última medición del colesterol, la edad y la presión alta, cada una cerca del 7 %. Las demás aportan menos del 5 % cada una.</p>
+      <h3>Cómo leer los factores</h3>
+      <ul>
+        <li>Cada factor compara tu respuesta con la de una <strong>persona promedio</strong> de los datos. Por eso un valor común puede no aparecer.</li>
+        <li>Se muestran hasta cuatro factores que aumentaron la estimación y cuatro que la disminuyeron, ordenados por su peso.</li>
+        <li>Las respuestas “No sé” no se explican, porque no hay un valor que interpretar.</li>
+      </ul>
+      <h3>Lo que los factores no significan</h3>
+      <p>Un factor describe <strong>cómo calcula el modelo</strong>, no las causas de la diabetes. Preguntas como tomar medicamentos para la presión o haberse vacunado contra la neumonía pesan mucho porque indican control médico, no porque causen la enfermedad. Y en la encuesta las personas con consumo elevado de alcohol declaran menos diabetes, probablemente porque quienes reciben el diagnóstico reducen el alcohol; por eso el sistema <strong>nunca muestra el alcohol como factor protector</strong>.</p>
+      <h3>Equidad</h3>
+      <p>En los datos de 2015 el modelo acierta por igual el nivel de riesgo por sexo, edad, nivel educativo e ingresos. En la encuesta de 2025 tiende a subestimar el riesgo de las personas con menos estudios y menores ingresos y a sobrestimarlo en las de más estudios y mayores ingresos. Es una limitación conocida del modelo.</p>
+    </div>
+    <div data-l="en">
+      <p class="ml-intro">Every result comes with the factors that moved it the most: the model measures how much each of your answers raised or lowered your probability, compared with an average person in the data.</p>
+      <h3>What weighs most in the model</h3>
+      <p>Three variables account for almost 60% of the model's weight: <strong>taking blood pressure medication (28%)</strong>, <strong>self-rated general health (20%)</strong> and <strong>BMI (12%)</strong>. They are followed by the last cholesterol check, age and high blood pressure, each around 7%. The rest contribute less than 5% each.</p>
+      <h3>How to read the factors</h3>
+      <ul>
+        <li>Each factor compares your answer with that of an <strong>average person</strong> in the data, so a common value may not appear.</li>
+        <li>Up to four factors that increased the estimate and four that decreased it are shown, sorted by weight.</li>
+        <li>“Don't know” answers are not explained, because there is no value to interpret.</li>
+      </ul>
+      <h3>What the factors do not mean</h3>
+      <p>A factor describes <strong>how the model calculates</strong>, not the causes of diabetes. Questions such as taking blood pressure medication or having had a pneumonia vaccine weigh a lot because they signal medical follow-up, not because they cause the disease. In the survey, people who drink heavily report less diabetes, probably because those who are diagnosed cut down on alcohol; that is why the system <strong>never shows alcohol as a protective factor</strong>.</p>
+      <h3>Fairness</h3>
+      <p>In the 2015 data the model gets the risk level equally right by sex, age, education and income. In the 2025 survey it tends to underestimate the risk of people with less education and lower income and to overestimate it for people with more education and higher income. This is a known limitation of the model.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== Preguntas ===================== -->
+<section class="ml-panel" id="panel-preguntas" role="dialog" aria-modal="true" aria-labelledby="faq-title" hidden>
+  <div class="ml-panel-scrim" data-cerrar></div>
+  <div class="ml-sheet" tabindex="-1">
+    <div class="ml-sheet-head">
+      <div><p class="ml-kicker"><span data-l="es">Preguntas frecuentes</span><span data-l="en">Frequently asked questions</span></p><h2 class="ml-sheet-title" id="faq-title"><span data-l="es">Lo que conviene <em>saber</em></span><span data-l="en">What you should <em>know</em></span></h2></div>
+      <button class="ml-close" type="button" data-cerrar data-aria="cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+    </div>
+    <div class="ml-faq" data-l="es">
+      <details><summary>¿Es un diagnóstico médico?</summary><p>No. Estima qué tan parecido es tu perfil al de personas que declararon un diagnóstico de diabetes. Solo una prueba de glucosa o de hemoglobina glicosilada (HbA1c) puede confirmar o descartar la enfermedad.</p></details>
+      <details><summary>¿Se guardan mis respuestas?</summary><p>No. Cada cálculo se hace en el momento y se descarta. La página no guarda tus respuestas ni en el servidor ni en tu navegador; solo recuerda el idioma que elegiste.</p></details>
+      <details><summary>¿Qué significa “diabetes declarada”?</summary><p>Que la persona respondió en la encuesta que un profesional de salud le dijo que tenía diabetes. No es una medición de laboratorio.</p></details>
+      <details><summary>¿Por qué pregunta por medicamentos, vacunas y la última medición de colesterol?</summary><p>Porque son las preguntas que más ayudan al modelo a reconocer el perfil de las personas con diabetes declarada: indican control médico frecuente. No significan que tomar un medicamento o vacunarse cause diabetes.</p></details>
+      <details><summary>¿Por qué pregunta por origen, raza y situación laboral?</summary><p>Porque en la encuesta la frecuencia de la diabetes declarada cambia entre esos grupos, y el modelo calcula mejor con esa información. Ninguna de esas respuestas te identifica ni se guarda.</p></details>
+      <details><summary>Me salió nivel bajo. ¿Puedo descartar la diabetes?</summary><p>No. En Estados Unidos, cerca de uno de cada cuatro adultos con diabetes no lo sabía, y esas personas figuran en los datos como “sin diabetes”. Si tienes síntomas o factores de riesgo, consulta con un profesional.</p></details>
+      <details><summary>¿Qué significa “nivel medio”?</summary><p>Que tu perfil queda en una zona intermedia, entre los dos cortes: el modelo no puede orientar con claridad en ninguna dirección. Conversar con un profesional sobre una prueba de glucosa puede ser útil.</p></details>
+      <details><summary>Me salió nivel alto. ¿Qué hago?</summary><p>Tu perfil se parece al de personas con diagnóstico de diabetes. Te recomendamos consultar con un profesional de salud y realizarte una prueba de glucosa o de HbA1c.</p></details>
+      <details><summary>¿Sirve para personas de Ecuador?</summary><p>Las preguntas se entienden igual, pero el modelo se entrenó con adultos de Estados Unidos y no se ha validado en población ecuatoriana. Tómalo como una orientación general.</p></details>
+    </div>
+    <div class="ml-faq" data-l="en">
+      <details><summary>Is this a medical diagnosis?</summary><p>No. It estimates how similar your profile is to that of people who reported a diabetes diagnosis. Only a glucose or glycated hemoglobin (HbA1c) test can confirm or rule out the disease.</p></details>
+      <details><summary>Are my answers stored?</summary><p>No. Each calculation is done on the spot and discarded. The page does not store your answers on the server or in your browser; it only remembers the language you chose.</p></details>
+      <details><summary>What does “self-reported diabetes” mean?</summary><p>That the person answered in the survey that a health professional told them they had diabetes. It is not a lab measurement.</p></details>
+      <details><summary>Why does it ask about medication, vaccines and the last cholesterol check?</summary><p>Because these are the questions that help the model the most to recognize the profile of people with self-reported diabetes: they signal frequent medical follow-up. They do not mean that taking a medicine or getting vaccinated causes diabetes.</p></details>
+      <details><summary>Why does it ask about ethnicity, race and employment?</summary><p>Because in the survey the frequency of self-reported diabetes differs across these groups, and the model calculates better with that information. None of these answers identifies you or is stored.</p></details>
+      <details><summary>I got a low level. Can I rule out diabetes?</summary><p>No. In the United States, about one in four adults with diabetes did not know it, and those people appear in the data as “without diabetes”. If you have symptoms or risk factors, see a health professional.</p></details>
+      <details><summary>What does “medium level” mean?</summary><p>That your profile falls in an intermediate zone, between the two cut-offs: the model cannot point clearly in either direction. Talking to a professional about a glucose test may be useful.</p></details>
+      <details><summary>I got a high level. What should I do?</summary><p>Your profile looks like that of people with a diabetes diagnosis. We recommend that you see a health professional and get a glucose or HbA1c test.</p></details>
+      <details><summary>Does it work for people in Ecuador?</summary><p>The questions are understood the same way, but the model was trained with U.S. adults and has not been validated in the Ecuadorian population. Take it as general guidance.</p></details>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ---------- Idioma: textos de la interfaz en español e inglés ---------- */
+window.__I18N = (function () {
+  var D = {
+    es: {
+      titulo: "Estimación de probabilidad de diabetes — BRFSS",
+      descripcion: "Estima la probabilidad de diabetes declarada con un modelo de aprendizaje automático calibrado y explicable (BRFSS). No es un diagnóstico médico.",
+      inicio: "Inicio", nav: "Principal", menu_abrir: "Abrir menú", menu_cerrar: "Cerrar menú", cerrar: "Cerrar",
+      paso: "Paso {i} de {n} · {nombre}", elige: "Elige una opción.", escribe: "Escribe tu {campo}.",
+      rango: "{campo}: escribe un valor entre {min} y {max} {unidad}.",
+      imc_imposible: "Revisa la estatura y el peso: dan un IMC de {v}, que no es posible.", tu_imc: "Tu IMC es ",
+      calcular: "Calcular mi probabilidad", calculando: "Calculando…",
+      calc_titulo: "Calcula tu <em>probabilidad</em>", res_titulo: "Tu <em>resultado</em>",
+      margen: "Margen de error: {m} · IMC {imc}", margen_menos: "menos de 1 punto porcentual", margen_entre: "entre {a} % y {b} %",
+      sin_up: "Ninguna de tus respuestas aumentó la estimación de forma importante.",
+      sin_down: "Ninguna de tus respuestas disminuyó la estimación de forma importante.",
+      poblacion: "Población de referencia: ",
+      privacidad: "Tus respuestas solo se usan para hacer este cálculo y no se guardan. El resultado no es un diagnóstico médico.",
+      err_422: "Hay una respuesta que el modelo no puede usar. Revisa los datos de los pasos anteriores (edad, estatura y peso) y vuelve a intentarlo.",
+      err_estado: "El servicio de cálculo respondió con un error ({e}). Intenta de nuevo en unos segundos.",
+      err_red: "No se pudo conectar con el servicio de cálculo. Revisa tu conexión e inténtalo de nuevo; si estás probando en tu computadora, inicia la API con «uvicorn api.main:app» en la carpeta modelado-diabetes.",
+      pct: " %"
+    },
+    en: {
+      titulo: "Diabetes probability estimate — BRFSS",
+      descripcion: "Estimate the probability of self-reported diabetes with a calibrated, explainable machine learning model (BRFSS). Not a medical diagnosis.",
+      inicio: "Home", nav: "Main", menu_abrir: "Open menu", menu_cerrar: "Close menu", cerrar: "Close",
+      paso: "Step {i} of {n} · {nombre}", elige: "Choose an option.", escribe: "Enter your {campo}.",
+      rango: "{campo}: enter a value between {min} and {max} {unidad}.",
+      imc_imposible: "Check your height and weight: they give a BMI of {v}, which is not possible.", tu_imc: "Your BMI is ",
+      calcular: "Calculate my probability", calculando: "Calculating…",
+      calc_titulo: "Calculate your <em>probability</em>", res_titulo: "Your <em>result</em>",
+      margen: "Margin of error: {m} · BMI {imc}", margen_menos: "less than 1 percentage point", margen_entre: "between {a}% and {b}%",
+      sin_up: "None of your answers increased the estimate substantially.",
+      sin_down: "None of your answers decreased the estimate substantially.",
+      poblacion: "Reference population: ",
+      privacidad: "Your answers are only used for this calculation and are not stored. The result is not a medical diagnosis.",
+      err_422: "One of the answers cannot be used by the model. Check the previous steps (age, height and weight) and try again.",
+      err_estado: "The calculation service returned an error ({e}). Please try again in a few seconds.",
+      err_red: "Could not connect to the calculation service. Check your connection and try again; if you are testing on your computer, start the API with “uvicorn api.main:app” in the modelado-diabetes folder.",
+      pct: "%"
+    }
+  };
+  var lang = document.documentElement.lang === "en" ? "en" : "es";
+  function t(k, v) {
+    var s = (D[lang] && D[lang][k]) || D.es[k] || k;
+    if (v) Object.keys(v).forEach(function (x) { s = s.split("{" + x + "}").join(v[x]); });
+    return s;
+  }
+  function L(o) { return o == null ? "" : (typeof o === "string" ? o : (o[lang] || o.es)); }
+  function num(x, d) { var s = x.toFixed(d); return lang === "es" ? s.replace(".", ",") : s; }
+  function aplicar() {
+    document.documentElement.lang = lang;
+    document.title = t("titulo");
+    var m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute("content", t("descripcion"));
+    document.querySelectorAll("[data-aria]").forEach(function (n) { n.setAttribute("aria-label", t(n.getAttribute("data-aria"))); });
+    var sel = document.getElementById("ml-idioma"); if (sel) sel.value = lang;
+  }
+  function cambiar(nuevo) {
+    if (nuevo !== "es" && nuevo !== "en") return;
+    lang = nuevo;
+    try { localStorage.setItem("ml-idioma", lang); } catch (e) {}
+    aplicar();
+    window.dispatchEvent(new CustomEvent("ml:idioma", { detail: lang }));
+  }
+  aplicar();
+  document.getElementById("ml-idioma").addEventListener("change", function (e) { cambiar(e.target.value); });
+  return { t: t, L: L, num: num, cambiar: cambiar, idioma: function () { return lang; } };
+})();
+</script>
+<script>
+(function () {
+  var I = window.__I18N;
+  var body = document.body;
+  var burger = document.querySelector('.ml-burger');
+  var nav = document.getElementById('site-nav');
+  var animated = document.querySelectorAll('.appear, .ml-hero-photo');
+
+  // Algunos navegadores posponen el autoplay; se pide la reproducción explícitamente.
+  var video = document.querySelector('.ml-hero-photo video');
+  if (video) {
+    var playing = video.play();
+    if (playing && playing.catch) playing.catch(function () {});
+  }
+
+  animated.forEach(function (el) {
+    el.addEventListener('animationend', function done(e) {
+      if (e.target !== el) return;
+      el.classList.add('is-in');
+      el.removeEventListener('animationend', done);
+    });
+  });
+
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      var first = document.querySelector('.appear');
+      var running = first && first.getAnimations && first.getAnimations().some(function (a) {
+        return a.playState === 'running' || a.playState === 'finished';
+      });
+      if (!running) animated.forEach(function (el) { el.classList.add('is-in'); });
+    });
+  });
+
+  function setOpen(open) {
+    body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('data-aria', open ? 'menu_cerrar' : 'menu_abrir');
+    burger.setAttribute('aria-label', I.t(open ? 'menu_cerrar' : 'menu_abrir'));
+  }
+  burger.addEventListener('click', function () { setOpen(!body.classList.contains('menu-open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  var desktop = window.matchMedia('(min-width: 901px)');
+  var onChange = function (e) { if (e.matches) setOpen(false); };
+  if (desktop.addEventListener) desktop.addEventListener('change', onChange); else desktop.addListener(onChange);
+})();
+</script>
+<script>
+/* Formulario de 18 preguntas. Las respuestas solo viajan a la API para calcular; no se guardan en ningún lado. */
+(function () {
+  var I = window.__I18N, L = I.L;
+  var SI = ["si", { es: "Sí", en: "Yes" }], NO = ["no", { es: "No", en: "No" }], NS = ["no_se", { es: "No sé", en: "Don't know" }];
+  var SI_NO_NS = [SI, NO, NS];
+  var PASOS = [
+    { nombre: { es: "Sobre ti", en: "About you" }, campos: [
+      { id: "edad", etiqueta: { es: "¿Cuántos años tienes?", en: "How old are you?" },
+        ayuda: { es: "Solo para personas de 18 años o más.", en: "Only for people aged 18 or older." },
+        numeros: [{ id: "edad", texto: { es: "Edad", en: "Age" }, unidad: { es: "años", en: "years" }, min: 18, max: 120, paso: 1 }] },
+      { id: "sexo", etiqueta: { es: "¿Cuál es tu sexo?", en: "What is your sex?" },
+        opciones: [["hombre", { es: "Hombre", en: "Male" }], ["mujer", { es: "Mujer", en: "Female" }]] },
+      { id: "hispano", etiqueta: { es: "¿Eres de origen hispano o latino?", en: "Are you of Hispanic or Latino origin?" },
+        ayuda: { es: "Es un origen, no una raza: personas con raíces en un país de habla hispana de América Latina o en España (por ejemplo, Ecuador, México o Colombia). Se puede ser hispano o latino y de cualquier raza.", en: "It is an origin, not a race: people with roots in a Spanish-speaking country of Latin America or in Spain (for example, Ecuador, Mexico or Colombia). Hispanic or Latino people can be of any race." },
+        opciones: SI_NO_NS },
+      { id: "raza", etiqueta: { es: "¿Con qué raza te identificas?", en: "Which race do you identify with?" },
+        opciones: [["blanca", { es: "Blanca", en: "White" }], ["negra", { es: "Negra", en: "Black" }],
+                   ["asiatica", { es: "Asiática", en: "Asian" }], ["indigena", { es: "Indígena americana", en: "American Indian" }],
+                   ["otra", { es: "Otra", en: "Other" }], ["multirracial", { es: "Más de una", en: "More than one" }],
+                   ["mestiza", { es: "Mestiza", en: "Mestizo (mixed)" }], NS],
+        ayuda: { es: "Mestiza: mezcla de ascendencia indígena y europea, como la mayoría de la población de Ecuador.", en: "Mestizo: mixed Indigenous and European ancestry, like most of Ecuador's population." } },
+      { id: "cuerpo", etiqueta: { es: "¿Cuánto mides y cuánto pesas?", en: "How tall are you and how much do you weigh?" },
+        ayuda: { es: "Con estos datos se calcula tu índice de masa corporal (IMC).", en: "These are used to calculate your body mass index (BMI)." }, imc: true,
+        numeros: [{ id: "estatura_cm", texto: { es: "Estatura", en: "Height" }, unidad: { es: "cm", en: "cm" }, min: 100, max: 250, paso: 0.5 },
+                  { id: "peso_kg", texto: { es: "Peso", en: "Weight" }, unidad: { es: "kg", en: "kg" }, min: 25, max: 350, paso: 0.1 }] }
+    ] },
+    { nombre: { es: "Presión y colesterol", en: "Blood pressure and cholesterol" }, campos: [
+      { id: "presion_alta", etiqueta: { es: "¿Algún profesional de salud te dijo que tienes la presión arterial alta?", en: "Has a health professional ever told you that you have high blood pressure?" },
+        opciones: [SI, ["embarazo", { es: "Solo durante el embarazo", en: "Only during pregnancy" }], NO,
+                   ["limite", { es: "En el límite (prehipertensión)", en: "Borderline (pre-hypertension)" }], NS] },
+      { id: "medicamento_presion", si: { campo: "presion_alta", valores: ["si"] },
+        etiqueta: { es: "¿Tomas actualmente medicamentos recetados para la presión alta?", en: "Are you currently taking prescription medicine for high blood pressure?" }, opciones: SI_NO_NS },
+      { id: "colesterol_alto", etiqueta: { es: "¿Algún profesional de salud te dijo que tienes el colesterol alto?", en: "Has a health professional ever told you that your cholesterol is high?" },
+        opciones: [SI, NO, ["nunca_medido", { es: "Nunca me lo he medido", en: "I've never had it checked" }], NS] },
+      { id: "ultima_medicion_colesterol", si: { campo: "colesterol_alto", valores: ["si", "no", "no_se"] },
+        etiqueta: { es: "¿Hace cuánto tiempo te midieron el colesterol por última vez?", en: "How long ago was your cholesterol last checked?" },
+        opciones: [["menos_1", { es: "Hace menos de 1 año", en: "Less than 1 year ago" }], ["de_1_a_2", { es: "Hace 1 a 2 años", en: "1 to 2 years ago" }],
+                   ["de_2_a_5", { es: "Hace 2 a 5 años", en: "2 to 5 years ago" }], ["mas_5", { es: "Hace más de 5 años", en: "More than 5 years ago" }], NS] }
+    ] },
+    { nombre: { es: "Tu salud", en: "Your health" }, campos: [
+      { id: "infarto", etiqueta: { es: "¿Algún profesional de salud te dijo que tuviste un infarto?", en: "Has a health professional ever told you that you had a heart attack?" }, opciones: SI_NO_NS },
+      { id: "enfermedad_coronaria", etiqueta: { es: "¿Te dijeron que tienes enfermedad coronaria o angina?", en: "Have you been told that you have coronary heart disease or angina?" }, opciones: SI_NO_NS },
+      { id: "enfermedad_renal", etiqueta: { es: "¿Te dijeron que tienes una enfermedad de los riñones?", en: "Have you been told that you have kidney disease?" },
+        ayuda: { es: "Sin contar cálculos renales, infecciones urinarias ni incontinencia.", en: "Not including kidney stones, bladder infection or incontinence." }, opciones: SI_NO_NS },
+      { id: "salud_general", etiqueta: { es: "En general, ¿cómo dirías que es tu salud?", en: "In general, how would you rate your health?" },
+        opciones: [["excelente", { es: "Excelente", en: "Excellent" }], ["muy_buena", { es: "Muy buena", en: "Very good" }], ["buena", { es: "Buena", en: "Good" }],
+                   ["regular", { es: "Regular", en: "Fair" }], ["mala", { es: "Mala", en: "Poor" }]] },
+      { id: "dificultad_caminar", etiqueta: { es: "¿Tienes mucha dificultad para caminar o subir escaleras?", en: "Do you have serious difficulty walking or climbing stairs?" }, opciones: SI_NO_NS },
+      { id: "vacuna_neumonia", etiqueta: { es: "¿Alguna vez te vacunaste contra la neumonía?", en: "Have you ever had a pneumonia vaccine?" }, opciones: SI_NO_NS }
+    ] },
+    { nombre: { es: "Tu vida diaria", en: "Your daily life" }, privacidad: true, campos: [
+      { id: "situacion_laboral", etiqueta: { es: "¿Cuál es tu situación laboral actual?", en: "What is your current employment status?" },
+        opciones: [["empleado", { es: "Empleado", en: "Employed" }], ["independiente", { es: "Independiente", en: "Self-employed" }],
+                   ["sin_trabajo_mas_1", { es: "Sin trabajo hace 1 año o más", en: "Out of work for 1 year or more" }],
+                   ["sin_trabajo_menos_1", { es: "Sin trabajo hace menos de 1 año", en: "Out of work for less than 1 year" }],
+                   ["hogar", { es: "Labores del hogar", en: "Homemaker" }], ["estudiante", { es: "Estudiante", en: "Student" }],
+                   ["jubilado", { es: "Jubilado", en: "Retired" }], ["no_puede_trabajar", { es: "No puedo trabajar", en: "Unable to work" }]] },
+      { id: "tragos_semana", etiqueta: { es: "En una semana normal, ¿cuántos tragos de alcohol tomas en total?", en: "In a typical week, how many alcoholic drinks do you have in total?" },
+        ayuda: { es: "Un trago es una lata o botella de cerveza (355 ml), una copa de vino (150 ml) o una medida de licor (45 ml).", en: "One drink is a can or bottle of beer (12 oz), a glass of wine (5 oz) or a shot of liquor (1.5 oz)." },
+        opciones: [["ninguno", { es: "Ninguno", en: "None" }], ["1_7", { es: "1 a 7", en: "1 to 7" }], ["8_14", { es: "8 a 14", en: "8 to 14" }], ["15_mas", { es: "15 o más", en: "15 or more" }]] }
+    ] }
+  ];
+
+  function el(tag, clase, texto) {
+    var n = document.createElement(tag);
+    if (clase) n.className = clase;
+    if (texto != null) n.textContent = texto;
+    return n;
+  }
+
+  function campoOpciones(c) {
+    var fs = el("fieldset", "ml-field"); fs.dataset.campo = c.id;
+    fs.appendChild(el("legend", "ml-label", L(c.etiqueta)));
+    if (c.ayuda) fs.appendChild(el("span", "ml-help", L(c.ayuda)));
+    var grupo = el("div", "ml-options");
+    c.opciones.forEach(function (o) {
+      var lab = el("label", "ml-option");
+      var inp = document.createElement("input");
+      inp.type = "radio"; inp.name = c.id; inp.value = o[0];
+      lab.appendChild(inp); lab.appendChild(el("span", null, L(o[1])));
+      grupo.appendChild(lab);
+    });
+    fs.appendChild(grupo);
+    fs.appendChild(el("p", "ml-error", I.t("elige")));
+    return fs;
+  }
+
+  function campoNumeros(c) {
+    var d = el("div", "ml-field"); d.dataset.campo = c.id;
+    d.appendChild(el("p", "ml-label", L(c.etiqueta)));
+    if (c.ayuda) d.appendChild(el("span", "ml-help", L(c.ayuda)));
+    var fila = el("div", "ml-numbers");
+    c.numeros.forEach(function (n) {
+      var caja = el("div", "ml-number");
+      var lab = el("label", null, L(n.texto)); lab.htmlFor = "f-" + n.id;
+      var wrap = el("span", "ml-input-wrap");
+      var inp = document.createElement("input");
+      inp.type = "number"; inp.id = "f-" + n.id; inp.name = n.id; inp.inputMode = "decimal";
+      inp.min = n.min; inp.max = n.max; inp.step = n.paso;
+      wrap.appendChild(inp); wrap.appendChild(el("em", null, L(n.unidad)));
+      caja.appendChild(lab); caja.appendChild(wrap); fila.appendChild(caja);
+    });
+    d.appendChild(fila);
+    if (c.imc) { var imc = el("p", "ml-imc"); imc.id = "ml-imc"; d.appendChild(imc); }
+    d.appendChild(el("p", "ml-error", ""));
+    return d;
+  }
+
+  var contenedor = document.getElementById("ml-steps");
+  function construir() {
+    contenedor.innerHTML = "";
+    PASOS.forEach(function (p, i) {
+      var paso = el("div", "ml-step"); paso.dataset.paso = i;
+      p.campos.forEach(function (c) { paso.appendChild(c.opciones ? campoOpciones(c) : campoNumeros(c)); });
+      if (p.privacidad) {
+        var pr = el("div", "ml-privacy");
+        pr.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>';
+        pr.appendChild(el("span", null, I.t("privacidad")));
+        paso.appendChild(pr);
+      }
+      contenedor.appendChild(paso);
+    });
+  }
+  construir();
+  window.__ML = { PASOS: PASOS, el: el, construir: construir };
+})();
+</script>
+<script>
+(function () {
+  var ML = window.__ML, PASOS = ML.PASOS, I = window.__I18N, L = I.L;
+  var NOMBRES = ["calcular", "metodologia", "modelo", "explicabilidad", "preguntas"];
+  var abierto = null, origenFoco = null;
+
+  /* ---------- Paneles ---------- */
+  function panel(n) { return document.getElementById("panel-" + n); }
+  function abrir(n) {
+    if (abierto === n) return;
+    if (abierto) cerrarDOM(abierto);
+    var p = panel(n); if (!p) return;
+    origenFoco = origenFoco || document.activeElement;
+    document.body.classList.remove("menu-open");
+    p.hidden = false;
+    requestAnimationFrame(function () { p.classList.add("is-open"); });
+    document.body.classList.add("panel-open");
+    abierto = n;
+    var hoja = p.querySelector(".ml-sheet"); hoja.scrollTop = 0;
+    setTimeout(function () { (p.querySelector("[autofocus]") || hoja).focus({ preventScroll: true }); }, 60);
+    if (n === "calcular") window.dispatchEvent(new Event("ml:calcular"));
+  }
+  function cerrarDOM(n) {
+    var p = panel(n); if (!p) return;
+    p.classList.remove("is-open");
+    setTimeout(function () { if (!p.classList.contains("is-open")) p.hidden = true; }, 320);
+  }
+  function cerrar() {
+    if (!abierto) return;
+    cerrarDOM(abierto); abierto = null;
+    document.body.classList.remove("panel-open");
+    if (NOMBRES.indexOf(location.hash.slice(1)) >= 0) history.replaceState(null, "", location.pathname + location.search);
+    if (origenFoco && origenFoco.focus) origenFoco.focus({ preventScroll: true });
+    origenFoco = null;
+  }
+  function desdeHash() {
+    var n = location.hash.slice(1);
+    if (NOMBRES.indexOf(n) >= 0) abrir(n); else cerrar();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a) {
+      var n = a.getAttribute("href").slice(1);
+      if (NOMBRES.indexOf(n) >= 0) {
+        e.preventDefault(); origenFoco = a;
+        if (location.hash.slice(1) !== n) history.pushState(null, "", "#" + n);
+        abrir(n); return;
+      }
+      if (n === "top") { e.preventDefault(); cerrar(); return; }
+    }
+    if (e.target.closest("[data-cerrar]")) cerrar();
+  });
+  window.addEventListener("popstate", desdeHash);
+  window.addEventListener("hashchange", desdeHash);
+  document.addEventListener("keydown", function (e) {
+    if (!abierto) return;
+    if (e.key === "Escape") { e.stopPropagation(); cerrar(); return; }
+    if (e.key !== "Tab") return;
+    var foc = Array.prototype.filter.call(panel(abierto).querySelectorAll(
+      'button:not([disabled]), [href], input:not([disabled]), select, summary, [tabindex]:not([tabindex="-1"])'),
+      function (x) { return x.offsetParent !== null; });
+    if (!foc.length) return;
+    var primero = foc[0], ultimo = foc[foc.length - 1];
+    if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+    else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+  }, true);
+
+  /* ---------- Pasos del formulario ---------- */
+  var form = document.getElementById("ml-form");
+  var barras = form.querySelectorAll(".ml-progress span");
+  var btnPrev = document.getElementById("ml-prev"), btnNext = document.getElementById("ml-next"), btnSubmit = document.getElementById("ml-submit");
+  var actual = 0;
+  function pasos() { return form.querySelectorAll(".ml-step"); }
+  function caja(id) { return form.querySelector('[data-campo="' + id + '"]'); }
+  function marcado(id) { var x = form.querySelector('input[name="' + id + '"]:checked'); return x ? x.value : null; }
+  function visible(c) { return !c.si || c.si.valores.indexOf(marcado(c.si.campo)) >= 0; }
+
+  /* Preguntas que dependen de otra: medicamentos (si tiene presión alta) y última medición (si se midió el colesterol). */
+  function actualizarVisibles() {
+    PASOS.forEach(function (p) { p.campos.forEach(function (c) {
+      if (!c.si) return;
+      var v = visible(c), k = caja(c.id);
+      k.hidden = !v;
+      if (!v) { k.classList.remove("has-error"); form.querySelectorAll('input[name="' + c.id + '"]').forEach(function (x) { x.checked = false; }); }
+    }); });
+  }
+
+  function irA(i) {
+    actual = i;
+    pasos().forEach(function (p, k) { p.classList.toggle("is-active", k === i); });
+    barras.forEach(function (b, k) { b.classList.toggle("is-done", k <= i); });
+    document.getElementById("ml-step-name").textContent = I.t("paso", { i: i + 1, n: PASOS.length, nombre: L(PASOS[i].nombre) });
+    btnPrev.style.visibility = i === 0 ? "hidden" : "visible";
+    btnNext.hidden = i === PASOS.length - 1;
+    btnSubmit.hidden = i !== PASOS.length - 1;
+    document.getElementById("ml-form-error").hidden = true;
+    form.closest(".ml-sheet").scrollTop = 0;
+  }
+
+  function num(id) { var v = form.elements[id].value.replace(",", "."); return v === "" ? NaN : Number(v); }
+  function imc() { var e = num("estatura_cm"), p = num("peso_kg"); return (e > 0 && p > 0) ? p / Math.pow(e / 100, 2) : NaN; }
+
+  function validarCampo(c) {
+    var k = caja(c.id);
+    if (!visible(c)) return true;
+    var error = "";
+    if (c.opciones) {
+      if (!marcado(c.id)) error = I.t("elige");
+    } else {
+      c.numeros.forEach(function (n) {
+        var v = num(n.id);
+        if (error) return;
+        if (isNaN(v)) error = I.t("escribe", { campo: L(n.texto).toLowerCase() });
+        else if (v < n.min || v > n.max) error = I.t("rango", { campo: L(n.texto), min: n.min, max: n.max, unidad: L(n.unidad) });
+      });
+      if (!error && c.imc) {
+        var b = imc();
+        if (b < 10 || b > 100) error = I.t("imc_imposible", { v: I.num(b, 1) });
+      }
+    }
+    k.classList.toggle("has-error", !!error);
+    if (error) k.querySelector(".ml-error").textContent = error;
+    return !error;
+  }
+  function validarPaso(i) {
+    var ok = true, primero = null;
+    PASOS[i].campos.forEach(function (c) {
+      if (!validarCampo(c) && ok) { ok = false; primero = caja(c.id); }
+    });
+    if (primero) { primero.scrollIntoView({ block: "center", behavior: "smooth" }); var f = primero.querySelector("input"); if (f) f.focus({ preventScroll: true }); }
+    return ok;
+  }
+
+  function pintarIMC() {
+    var b = imc(), nodo = document.getElementById("ml-imc");
+    nodo.innerHTML = "";
+    if (!isNaN(b) && b >= 10 && b <= 100) { nodo.appendChild(document.createTextNode(I.t("tu_imc"))); nodo.appendChild(ML.el("b", null, I.num(b, 1))); }
+  }
+  form.addEventListener("input", function (e) {
+    if (e.target.name === "estatura_cm" || e.target.name === "peso_kg") pintarIMC();
+    if (e.target.type === "radio") actualizarVisibles();
+    var k = e.target.closest(".ml-field");
+    if (k && k.classList.contains("has-error")) {
+      var c = null; PASOS.forEach(function (p) { p.campos.forEach(function (x) { if (x.id === k.dataset.campo) c = x; }); });
+      if (c) validarCampo(c);
+    }
+  });
+  btnNext.addEventListener("click", function () { if (validarPaso(actual)) irA(actual + 1); });
+  btnPrev.addEventListener("click", function () { if (actual > 0) irA(actual - 1); });
+  form.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.tagName === "INPUT" && actual < PASOS.length - 1) { e.preventDefault(); btnNext.click(); }
+  });
+
+  function respuestas() {
+    var d = { edad: Math.round(num("edad")), estatura_cm: num("estatura_cm"), peso_kg: num("peso_kg") };
+    PASOS.forEach(function (p) { p.campos.forEach(function (c) {
+      if (c.opciones) d[c.id] = visible(c) ? marcado(c.id) : null;
+    }); });
+    return d;
+  }
+
+  /* Cambio de idioma: se reconstruye el formulario conservando las respuestas. */
+  function textosBotones() {
+    btnSubmit.textContent = I.t("calcular");
+  }
+  window.addEventListener("ml:idioma", function () {
+    var valores = {};
+    Array.prototype.forEach.call(form.elements, function (x) {
+      if (!x.name) return;
+      if (x.type === "radio") { if (x.checked) valores[x.name] = x.value; } else valores[x.name] = x.value;
+    });
+    ML.construir();
+    Object.keys(valores).forEach(function (n) {
+      var r = form.querySelector('input[name="' + n + '"][value="' + valores[n] + '"]');
+      if (r) r.checked = true; else if (form.elements[n] && form.elements[n].type !== "radio") form.elements[n].value = valores[n];
+    });
+    actualizarVisibles(); pintarIMC(); textosBotones(); irA(actual);
+  });
+
+  ML.form = { irA: irA, validarPaso: validarPaso, respuestas: respuestas, total: PASOS.length, reiniciar: function () { form.reset(); actualizarVisibles(); pintarIMC(); } };
+  ML.panel = { abrir: abrir, cerrar: cerrar };
+  actualizarVisibles(); textosBotones(); irA(0);
+  desdeHash();
+})();
+</script>
+<script>
+(function () {
+  var ML = window.__ML, F = ML.form, el = ML.el, I = window.__I18N;
+  var form = document.getElementById("ml-form"), resultado = document.getElementById("ml-result");
+  var btnSubmit = document.getElementById("ml-submit"), errorBox = document.getElementById("ml-form-error");
+  var titulo = document.getElementById("calc-title");
+  var cortes = { bajo: 0.0883, alto: 0.3294 };   // se actualizan con GET /v2/modelo
+  var base = null, ultimas = null;
+
+  /* La API puede servir esta misma página (uvicorn api.main:app) o estar aparte en el puerto 8000. */
+  function candidatos() {
+    var m = document.querySelector('meta[name="ml-api"]');
+    var lista = [];
+    if (m && m.content) lista.push(m.content.replace(/\/$/, ""));
+    if (location.protocol === "http:" || location.protocol === "https:") lista.push("");
+    lista.push("http://127.0.0.1:8000");
+    return lista.filter(function (x, i) { return lista.indexOf(x) === i; });
+  }
+  function llamar(ruta, opciones) {
+    var lista = base !== null ? [base] : candidatos();
+    var i = 0;
+    function intentar() {
+      if (i >= lista.length) return Promise.reject(new Error("sin_api"));
+      var b = lista[i++];
+      return fetch(b + ruta, opciones).then(function (r) {
+        var esJson = (r.headers.get("content-type") || "").indexOf("application/json") >= 0;
+        if (!esJson) return intentar();          // un servidor de archivos estáticos no es la API
+        base = b;
+        return r.json().then(function (datos) { return { estado: r.status, datos: datos }; });
+      }, intentar);
+    }
+    return intentar();
+  }
+
+  function pintarCortes() {
+    document.querySelectorAll('[data-corte="bajo"]').forEach(function (n) { n.textContent = I.num(cortes.bajo * 100, 1); });
+    document.querySelectorAll('[data-corte="alto"]').forEach(function (n) { n.textContent = I.num(cortes.alto * 100, 1); });
+  }
+  var modeloCargado = false;
+  function cargarModelo() {
+    if (modeloCargado) return;
+    modeloCargado = true;
+    llamar("/v2/modelo").then(function (r) {
+      if (r.estado === 200 && r.datos.corte_bajo) { cortes = { bajo: r.datos.corte_bajo, alto: r.datos.corte_alto }; pintarCortes(); }
+    }, function () { modeloCargado = false; });
+  }
+  window.addEventListener("ml:calcular", cargarModelo);
+  document.addEventListener("click", function (e) { if (e.target.closest('a[href="#modelo"]')) cargarModelo(); });
+  /* Despierta el servidor apenas se abre la página: mientras la persona lee o llena el formulario,
+     el modelo ya queda cargado y la primera consulta responde sin espera. */
+  cargarModelo();
+
+  /* Escala de la barra: raíz cuadrada, para que la zona baja (0 a 8 %) se vea. */
+  function pos(p) { return Math.sqrt(Math.max(0, Math.min(1, p))) * 100; }
+  var CLASE = { bajo: "low", no_concluyente: "mid", elevado: "high" };
+
+  function pintarFactores(id, lista, vacio, maximo) {
+    var cajaF = document.getElementById(id);
+    cajaF.innerHTML = "";
+    if (!lista.length) { cajaF.appendChild(el("p", "ml-empty", vacio)); return; }
+    lista.forEach(function (f) {
+      var fila = el("div", "ml-factor"), top = el("div", "ml-factor-top");
+      top.appendChild(el("b", null, f.etiqueta));
+      top.appendChild(el("span", null, f.respuesta));
+      var barra = el("div", "ml-factor-bar"), relleno = el("i");
+      relleno.style.width = Math.max(6, Math.abs(f.contribucion) / maximo * 100) + "%";
+      barra.appendChild(relleno);
+      fila.appendChild(top); fila.appendChild(barra);
+      cajaF.appendChild(fila);
+    });
+  }
+
+  function mostrar(r) {
+    var c = CLASE[r.nivel];
+    resultado.className = "ml-result ml-result--" + c;
+    document.getElementById("r-badge").className = "ml-risk ml-risk--" + c;
+    document.getElementById("r-titulo").textContent = r.titulo;
+
+    var pct = document.getElementById("r-pct");
+    pct.innerHTML = "";
+    pct.appendChild(document.createTextNode(r.probabilidad < 0.01 ? "<1" : String(r.porcentaje)));
+    pct.appendChild(el("small", null, "%"));
+    var ancho = (r.intervalo.superior - r.intervalo.inferior) * 100;
+    var margen = ancho < 1 ? I.t("margen_menos")
+      : I.t("margen_entre", { a: Math.round(r.intervalo.inferior * 100), b: Math.round(r.intervalo.superior * 100) });
+    document.getElementById("r-rango").textContent = I.t("margen", { m: margen, imc: I.num(r.imc, 1) });
+    document.getElementById("r-freq").textContent = r.frecuencia_natural;
+    document.getElementById("r-mensaje").textContent = r.mensaje;
+
+    var a = pos(cortes.bajo), b = pos(cortes.alto);
+    document.getElementById("g-low").style.width = a + "%";
+    document.getElementById("g-mid").style.width = (b - a) + "%";
+    document.getElementById("g-high").style.width = (100 - b) + "%";
+    var etiquetas = document.getElementById("g-labels");
+    etiquetas.innerHTML = "";
+    [[0, "0" + I.t("pct")], [a, I.num(cortes.bajo * 100, 0) + I.t("pct")], [b, I.num(cortes.alto * 100, 0) + I.t("pct")], [100, "100" + I.t("pct")]].forEach(function (x) {
+      var s = el("span", null, x[1]);
+      s.style.left = x[0] + "%";
+      etiquetas.appendChild(s);
+    });
+    var marca = document.getElementById("g-mark");
+    marca.style.left = "0%";
+    requestAnimationFrame(function () { requestAnimationFrame(function () { marca.style.left = pos(r.probabilidad) + "%"; }); });
+
+    document.getElementById("r-nota").textContent = r.factores.nota;
+    var todos = r.factores.aumentan.concat(r.factores.disminuyen);
+    var maximo = Math.max.apply(null, todos.map(function (f) { return Math.abs(f.contribucion); }).concat([0.0001]));
+    pintarFactores("r-up", r.factores.aumentan, I.t("sin_up"), maximo);
+    pintarFactores("r-down", r.factores.disminuyen, I.t("sin_down"), maximo);
+
+    var avisos = document.getElementById("r-avisos");
+    avisos.innerHTML = "";
+    r.advertencias.forEach(function (t) { avisos.appendChild(el("p", null, t)); });
+    document.getElementById("r-aviso").textContent = r.aviso;
+    document.getElementById("r-poblacion").textContent = I.t("poblacion") + r.poblacion_referencia;
+
+    form.hidden = true;
+    resultado.hidden = false;
+    resultado.closest(".ml-sheet").scrollTop = 0;
+    titulo.innerHTML = I.t("res_titulo");
+    document.getElementById("r-badge").setAttribute("tabindex", "-1");
+    document.getElementById("r-badge").focus({ preventScroll: true });
+  }
+
+  function error(texto) { errorBox.textContent = texto; errorBox.hidden = false; }
+
+  function enviar(datos) {
+    return llamar("/v2/prediccion?idioma=" + I.idioma(), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos) });
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!F.validarPaso(F.total - 1)) return;
+    errorBox.hidden = true;
+    btnSubmit.setAttribute("aria-busy", "true");
+    btnSubmit.textContent = I.t("calculando");
+    ultimas = F.respuestas();
+    enviar(ultimas)
+      .then(function (r) {
+        if (r.estado === 200) { mostrar(r.datos); return; }
+        if (r.estado === 422) { error(I.t("err_422")); return; }
+        error(I.t("err_estado", { e: r.estado }));
+      }, function () { error(I.t("err_red")); })
+      .then(function () {
+        btnSubmit.removeAttribute("aria-busy");
+        btnSubmit.textContent = I.t("calcular");
+      });
+  });
+
+  /* Si hay un resultado en pantalla y se cambia el idioma, se vuelve a pedir en el nuevo idioma. */
+  window.addEventListener("ml:idioma", function () {
+    pintarCortes();
+    titulo.innerHTML = I.t(resultado.hidden ? "calc_titulo" : "res_titulo");
+    if (!resultado.hidden && ultimas) {
+      enviar(ultimas).then(function (r) { if (r.estado === 200) mostrar(r.datos); }, function () {});
+    }
+  });
+
+  function volverAlFormulario(limpiar) {
+    if (limpiar) { F.reiniciar(); ultimas = null; }
+    resultado.hidden = true;
+    form.hidden = false;
+    titulo.innerHTML = I.t("calc_titulo");
+    F.irA(0);
+  }
+  document.getElementById("ml-editar").addEventListener("click", function () { volverAlFormulario(false); });
+  document.getElementById("ml-nuevo").addEventListener("click", function () { volverAlFormulario(true); });
+  titulo.innerHTML = I.t("calc_titulo");
+  pintarCortes();
+})();
+</script>
+</body>
+</html>

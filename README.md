@@ -1,68 +1,98 @@
-# Modelado de diabetes declarada — BRFSS 2015
+# Estimación de la probabilidad de diabetes declarada (BRFSS)
 
-Repositorio del componente de aprendizaje automatico del proyecto de titulacion
-*Sistema web basado en inteligencia artificial para la clasificacion probabilistica de diabetes
-mediante indicadores de salud autodeclarados del BRFSS 2015* (PUCE, 2026).
+Modelo de aprendizaje automático **calibrado y explicable** y su despliegue en un **sistema web**, a partir de la
+encuesta BRFSS de los CDC de Estados Unidos. Proyecto de titulación de Ingeniería en Sistemas, Pontificia Universidad
+Católica del Ecuador (2026).
 
-Metodologia: CRISP-DM. Reporte del modelo: TRIPOD+AI. Plan detallado: `../PLAN_MODELADO.md`.
+**Aplicación publicada:** https://estimacion-diabetes-brfss.vercel.app · **API:** https://estimacion-diabetes-brfss.vercel.app/docs
 
-> El sistema **no realiza diagnostico medico**. La etiqueta es un diagnostico de diabetes *declarado*
-> en una encuesta telefonica de EE. UU., no una prueba de laboratorio.
+> El sistema **no realiza diagnóstico médico**. Estima qué tan parecido es un perfil al de personas que **declararon**
+> un diagnóstico de diabetes en una encuesta telefónica de EE. UU.; no reemplaza una prueba de glucosa o HbA1c.
 
-## Reproducir desde cero
+## Qué hace
+
+Con **18 preguntas** que cualquier persona puede responder sin exámenes (edad, IMC, presión, colesterol, salud
+general, entre otras), la aplicación devuelve:
+
+- una **probabilidad calibrada** y su margen de error (Venn-Abers);
+- un **nivel** (bajo, medio o alto) con dos cortes derivados de los datos (sensibilidad y especificidad de 90 %);
+- los **factores** que más subieron o bajaron la estimación (TreeSHAP), y un aviso de que no es un diagnóstico.
+
+## Resultados
+
+| Evaluación | Personas | AP | AUROC | Pendiente de calibración |
+|---|---|---|---|---|
+| Validación cruzada (5 partes), BRFSS 2015 | 429.360 | 0,478 | 0,858 | 1,00 |
+| Conjunto de prueba sellado (abierto una vez) | 64.404 | 0,473 | 0,857 | 1,00 |
+| Validación externa, BRFSS 2025 | 342.539 | 0,462 | 0,836 | 0,95 |
+
+La prevalencia es 13,3 % en 2015 (AP de un modelo al azar: 0,133). En 2025 la diabetes declarada sube a 15,1 % y el
+nivel de las probabilidades se actualiza con un ajuste del intercepto evaluado en datos independientes.
+
+## Cómo se hizo
+
+- **Datos:** archivo original `LLCP2015.XPT` del CDC (441.456 entrevistas, 330 variables), verificado contra el libro
+  de códigos; validación externa con BRFSS 2025.
+- **Metodología:** CRISP-DM para el proceso y TRIPOD+AI para el reporte; cada decisión está en `docs/decisiones/`.
+- **Selección de preguntas:** eliminación hacia atrás desde 42 preguntas (36 variables) hasta 18 (15 variables).
+- **Modelos comparados:** regresión logística, Random Forest y XGBoost (elegido), con validación cruzada anidada para
+  la calibración (Platt) y sin balanceo de clases (se comprobó que solo distorsiona las probabilidades).
+- **Evaluación:** conjunto de prueba sellado, grupo de prediabetes, curva de decisión y equidad por subgrupos.
+
+## Tecnologías
+
+Python 3.12 · pandas · scikit-learn · XGBoost · venn-abers · SHAP · FastAPI · Pydantic · pytest ·
+HTML, CSS y JavaScript sin frameworks · Vercel.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `src/` | Construcción de la cohorte, particiones, experimentos (M3–M9), evaluación y validación |
+| `api/` | API REST con FastAPI (rutas `/v2/*` para el modelo de 18 preguntas) |
+| `web/` | Página web y calculadora |
+| `notebooks/` | Cuaderno que recorre todo el modelado en orden CRISP-DM (`modelado_completo - Final completo.ipynb`) |
+| `reports/` | Resultados de cada fase (tablas y JSON) |
+| `tests/` | 70 pruebas automatizadas |
+| `docs/decisiones/` | Registro de decisiones D1 a D14 |
+| `configs/` | Reglas de recodificación y configuración |
+
+## Ejecutar
 
 ```bash
 py -3.12 -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
 ```
 
-1. Descargar `LLCP2015XPT.zip` desde https://www.cdc.gov/brfss/annual_data/annual_2015.html,
-   descomprimirlo en `data/raw/` y guardar el codebook como `data/raw/codebook15_llcp.pdf`.
+Los datos del BRFSS (2,2 GB) y los modelos entrenados (`.joblib`) no se suben al repositorio. Para regenerarlos:
+
+1. Descargar `LLCP2015XPT.zip` desde https://www.cdc.gov/brfss/annual_data/annual_2015.html y `LLCP2025XPT.zip`
+   desde la página de 2025, y descomprimirlos en `data/raw/`.
 2. Ejecutar en orden:
 
-| Fase | Comando | Resultado |
-|---|---|---|
-| M1 Cohorte | `python -m src.data.build_cohort` | `data/processed/cohorte.parquet` |
-| M2 Particiones | `python -m src.data.split` | particiones selladas (`configs/particiones.sha256`) |
-| M3 Línea base | `python -m src.experiments.m3_linea_base` | `reports/m3_*` |
-| M4 Búsqueda (≈3 h) | `python -m src.experiments.m4_busqueda` | `reports/m4_mejores_parametros.json` (se reanuda si se interrumpe) |
-| M4 Ablación | `python -m src.experiments.m4_ablacion` | `reports/m4_ablacion.csv` |
-| M4 Importancia | `python -m src.experiments.m4_importancia` | permutación y SHAP |
-| M5 Balanceo | `python -m src.experiments.m5_balanceo` | `reports/m5_balanceo.csv` |
-| M6 Calibración | `python -m src.experiments.m6_calibracion` | `reports/m6_seleccion.json` |
-| M6 Congelar | `python -m src.experiments.m6_congelar` | `artifacts/modelo_final.joblib` |
-| Pruebas | `python -m pytest` | todas deben pasar |
-
-Cuaderno que recorre todo el modelado: `notebooks/modelado_completo.ipynb` (los cuadernos por fase están en `notebooks/respaldo/`).
-
-**Estado:** modelado terminado (M0–M6). Modelo congelado: XGBoost con 13 variables (decisiones D9 y D10) y calibración de Platt.
-Evaluación final en el conjunto de prueba 2015 (ya ejecutada una vez; no se repite): `python -m src.validacion.prueba_2015`.
-Validación externa con BRFSS 2025: `python -m src.validacion.externa_2025`.
-Ajuste del intercepto para 2025 (decisión D11): `python -m src.validacion.recalibracion_2025`.
-Reentrenamiento final con el 100 % de 2015 y ajuste para 2025 (decisión D12; artefacto `artifacts/modelo_final_100_2025.joblib`, el que usará la web): `python -m src.experiments.m7_reentrenar_100`.
-
-## API (FastAPI)
-
-| Comando | Resultado |
+| Paso | Comando |
 |---|---|
-| `uvicorn api.main:app --reload` | Página web en `http://127.0.0.1:8000/` y API en el mismo servidor (documentación en `/docs`) |
-| `python -m pytest tests/test_api.py` | Pruebas de la API |
+| Cohorte y particiones selladas | `python -m src.data.build_cohort` y `python -m src.data.split` |
+| Primera versión (13 preguntas) | `python -m src.experiments.m3_linea_base` … `m7_reentrenar_100` |
+| Modelo final de 18 preguntas | `python -m src.experiments.m8_modelo_18` |
+| Evaluación completa del modelo final | `python -m src.experiments.m9_evaluacion_18` |
+| Variables del cuaderno | `python -m src.data.variables36` |
+| Pruebas | `python -m pytest` |
 
-- `GET /salud`: estado y modelo cargado.
-- `GET /modelo`: ficha del modelo (variables, cortes, ajuste de 2025, población de referencia).
-- `POST /prediccion`: recibe las 13 respuestas del formulario y devuelve el nivel, la probabilidad, el intervalo, la
-  frecuencia natural, los factores (TreeSHAP) y el aviso de que no es un diagnóstico. No guarda las respuestas.
-- Variables de entorno opcionales: `DIABETES_MODELO` (ruta de otro artefacto) y `DIABETES_ORIGENES` (orígenes CORS
-  permitidos, separados por coma; por defecto `*`).
-- Regla de nivel no concluyente: decisión D13.
-- La página web vive en `../web/` (otra ruta con `DIABETES_WEB`). Si se abre desde otro servidor, la calculadora
-  busca sola la API en `http://127.0.0.1:8000`; para un despliegue, se indica en `<meta name="ml-api">`.
+3. Levantar la API y la página web:
+
+```bash
+.venv/Scripts/uvicorn api.main:app --reload
+```
+
+Página en `http://127.0.0.1:8000/` y documentación interactiva en `http://127.0.0.1:8000/docs`.
 
 ## Reglas del proyecto
 
-- **El conjunto de prueba se abre una sola vez**, con el modelo congelado, mediante
-  `src.data.load.cargar_prueba(confirmo_apertura_unica=True, motivo=...)`, que deja registro en
-  `reports/acceso_prueba.log`. Ya se abrió (14-10-2026); el script de evaluación se niega a correr de nuevo.
-- Todo analisis exploratorio se hace **solo sobre el conjunto de desarrollo**.
-- Los datos (`data/`) y los artefactos pesados no se suben a Git: se regeneran con los comandos anteriores.
-- Las decisiones metodologicas se registran en `docs/decisiones/`.
+- El conjunto de prueba (15 %) está sellado con una huella SHA-256 y solo se abre con una confirmación que queda
+  registrada en `reports/acceso_prueba.log`; se abrió una vez para cada versión del modelo, ya congelada.
+- Toda la exploración y las decisiones se hacen solo con el conjunto de desarrollo.
+
+## Autor
+
+Anthony Alexander Orozco Jimenez · Director: Milton Giovanny Moncayo Unda · PUCE, 2026.

@@ -1,0 +1,17 @@
+[00:43:13] desarrollo 364,956 (prevalencia 0.1334); prediabetes 7,690
+[00:43:14] dummy: 1 s
+[00:45:07] logistica: 113 s
+[00:49:03] random_forest: 236 s
+[00:53:09] xgboost: 246 s
+[00:53:18] comparacion y calibracion listas
+[00:53:24] balanceo logistica sin_correccion: AP 0.4439 media 0.133 (6 s)
+[00:53:31] balanceo logistica pesos_de_clase: AP 0.4413 media 0.366 (6 s)
+[00:53:39] balanceo logistica sobremuestreo_aleatorio: AP 0.4413 media 0.366 (8 s)
+[02:25:42] balanceo logistica smote_nc: AP 0.4032 media 0.342 (5524 s)
+[02:47:19] balanceo xgboost sin_correccion: AP 0.4782 media 0.133 (1296 s)
+[03:08:35] balanceo xgboost pesos_de_clase: AP 0.4779 media 0.354 (1277 s)
+[07:20:04] balanceo xgboost sobremuestreo_aleatorio: AP 0.4777 media 0.353 (15096 s)
+[07:31:05] balanceo xgboost smote_nc: AP 0.4378 media 0.274 (662 s)
+[07:32:48] prueba: AP 0.4734 AUROC 0.8568 pendiente 0.999
+[07:32:55] SHAP listo
+[07:33:28] listo

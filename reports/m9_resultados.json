@@ -1,0 +1,238 @@
+{
+  "n_desarrollo": 364956,
+  "desarrollo": {
+    "xgboost_platt": {
+      "n": 364956,
+      "prevalencia": 0.13335306173894934,
+      "prob_media": 0.13341070626904267,
+      "ap": 0.4794408983142165,
+      "auroc": 0.8577488536181163,
+      "brier": 0.08822296482220317,
+      "bss": 0.23662760646114067,
+      "log_loss": 0.285071389143157,
+      "pendiente": 1.0047317662813782,
+      "intercepto": -0.000653977299790612
+    },
+    "umbral_bajo": 0.08362628464714558,
+    "umbral_alto": 0.29659069220144135,
+    "bajo": {
+      "precision": 0.2761390214533832,
+      "recall": 0.9000164379058108,
+      "f1": 0.42261362046591505,
+      "especificidad": 0.6369732648725213,
+      "vpn": 0.9764167631934785,
+      "marcados": 0.43463595611525774
+    },
+    "alto": {
+      "precision": 0.4549339951056423,
+      "recall": 0.5424097969918632,
+      "f1": 0.49483569835229724,
+      "especificidad": 0.9000025293403481,
+      "vpn": 0.9274427393868309,
+      "marcados": 0.15899450892710354
+    },
+    "venn_abers_ancho_p95": 0.0013140604467806183,
+    "venn_abers_ancho_mediana": 0.0002139952921035304,
+    "pct_cruza_corte": 0.0005151305910849527,
+    "niveles": [
+      {
+        "nivel": "bajo",
+        "personas": 206163,
+        "porcentaje": 0.5648982343076974,
+        "prevalencia_observada": 0.02355902853567323,
+        "ic95_inferior": 0.02291313703150817,
+        "ic95_superior": 0.024222675520028727
+      },
+      {
+        "nivel": "no_concluyente",
+        "personas": 100799,
+        "porcentaje": 0.276194938567937,
+        "prevalencia_observada": 0.17297790652685047,
+        "ic95_inferior": 0.17065540774146942,
+        "ic95_superior": 0.17532533096024594
+      },
+      {
+        "nivel": "elevado",
+        "personas": 57994,
+        "porcentaje": 0.15890682712436568,
+        "prevalencia_observada": 0.4547884263889368,
+        "ic95_inferior": 0.4507387858924312,
+        "ic95_superior": 0.4588440562387146
+      }
+    ],
+    "prevalencia_ponderada": 0.10747144053220228,
+    "media_ponderada_prob": 0.10532108407661732
+  },
+  "prueba": {
+    "n": 64404,
+    "positivos": 8588,
+    "metricas": {
+      "n": 64404,
+      "prevalencia": 0.13334575492205453,
+      "prob_media": 0.13383861443454179,
+      "ap": 0.4734114154654123,
+      "auroc": 0.8567603755476023,
+      "brier": 0.0887485034596162,
+      "bss": 0.2320446410443745,
+      "log_loss": 0.2859333912655019,
+      "pendiente": 0.9992658651428014,
+      "intercepto": -0.005582206607556887,
+      "prevalencia_ponderada": 0.10935318344793785,
+      "media_ponderada_prob": 0.1061209926442832,
+      "cumple_calibracion": true
+    },
+    "ic95": {
+      "ap": {
+        "ic95_inferior": 0.46264176916592203,
+        "ic95_superior": 0.48434533970392774
+      },
+      "auroc": {
+        "ic95_inferior": 0.8530821909620385,
+        "ic95_superior": 0.8605323814628825
+      },
+      "brier": {
+        "ic95_inferior": 0.08726222904582458,
+        "ic95_superior": 0.09016269004720025
+      },
+      "pendiente": {
+        "ic95_inferior": 0.9787076413676447,
+        "ic95_superior": 1.0213833789388318
+      },
+      "intercepto": {
+        "ic95_inferior": -0.03307042190752304,
+        "ic95_superior": 0.021946748792984614
+      }
+    },
+    "bajo": {
+      "precision": 0.27578355686790706,
+      "recall": 0.9026548672566371,
+      "f1": 0.42248685178624956,
+      "especificidad": 0.6352837895943816,
+      "vpn": 0.9769665243146439,
+      "marcados": 0.43644804670517356
+    },
+    "alto": {
+      "precision": 0.44912551937385253,
+      "recall": 0.5412203074056824,
+      "f1": 0.49089084860326343,
+      "especificidad": 0.8978608284362907,
+      "vpn": 0.9271112755526778,
+      "marcados": 0.1606887770945904
+    },
+    "niveles": [
+      {
+        "nivel": "bajo",
+        "personas": 36293,
+        "porcentaje": 0.5635208993230234,
+        "prevalencia_observada": 0.023034744992147246,
+        "ic95_inferior": 0.02154109174285412,
+        "ic95_superior": 0.024629360729792982
+      },
+      {
+        "nivel": "no_concluyente",
+        "personas": 17762,
+        "porcentaje": 0.2757903235823862,
+        "prevalencia_observada": 0.1747550951469429,
+        "ic95_inferior": 0.169240671576659,
+        "ic95_superior": 0.18041017749991944
+      },
+      {
+        "nivel": "elevado",
+        "personas": 10349,
+        "porcentaje": 0.1606887770945904,
+        "prevalencia_observada": 0.44912551937385253,
+        "ic95_inferior": 0.43956281297053024,
+        "ic95_superior": 0.45872598147987453
+      }
+    ],
+    "beneficio_neto": {
+      "bajo": {
+        "modelo": 0.09152015680486031,
+        "examinar_a_todos": 0.054256761670389245
+      },
+      "alto": {
+        "modelo": 0.03484547982366017,
+        "examinar_a_todos": -0.23207673749767427
+      }
+    },
+    "prediabetes": {
+      "sin_diagnostico": 0.10248691557345302,
+      "prediabetes": 0.2389446130004835,
+      "diabetes": 0.33760275318984356
+    }
+  },
+  "final_prediabetes_2015": 0.23885537141223884,
+  "externa_2025": {
+    "congelado_desarrollo": {
+      "n": 342539,
+      "prevalencia": 0.15130247942570044,
+      "prob_media": 0.14513077393630097,
+      "ap": 0.46144021750843656,
+      "auroc": 0.835398932126034,
+      "brier": 0.10151817444567446,
+      "bss": 0.20942182463806402,
+      "log_loss": 0.3237371287112924,
+      "pendiente": 0.9501175361530733,
+      "intercepto": 0.06333993415157069,
+      "bajo": {
+        "precision": 0.2830265649449887,
+        "recall": 0.8969070175777104,
+        "f1": 0.43027593420528915,
+        "especificidad": 0.5949427612207271,
+        "vpn": 0.9700336511497476,
+        "marcados": 0.47947532981645885
+      },
+      "alto": {
+        "precision": 0.45028885183500916,
+        "recall": 0.5158508113531557,
+        "f1": 0.4808453237410072,
+        "especificidad": 0.8877308126255539,
+        "vpn": 0.9113876665983911,
+        "marcados": 0.17333208773307565
+      }
+    },
+    "final_100": {
+      "n": 342539,
+      "prevalencia": 0.15130247942570044,
+      "prob_media": 0.14501247775547055,
+      "ap": 0.4615723710812735,
+      "auroc": 0.835561052497635,
+      "brier": 0.10148180691668726,
+      "bss": 0.20970503870161583,
+      "log_loss": 0.3235885899957135,
+      "pendiente": 0.950976408259927,
+      "intercepto": 0.06452422789017088
+    },
+    "niveles_mitad_b_ajustado": [
+      {
+        "nivel": "bajo",
+        "personas": 88486,
+        "porcentaje": 0.5166462310970982,
+        "prevalencia_observada": 0.029484890265126688,
+        "ic95_inferior": 0.028390552031104525,
+        "ic95_superior": 0.030620081343110946
+      },
+      {
+        "nivel": "no_concluyente",
+        "personas": 55820,
+        "porcentaje": 0.3259181409470427,
+        "prevalencia_observada": 0.19344321031888212,
+        "ic95_inferior": 0.19018751026171468,
+        "ic95_superior": 0.19674110269135728
+      },
+      {
+        "nivel": "elevado",
+        "personas": 26964,
+        "porcentaje": 0.15743562795585916,
+        "prevalencia_observada": 0.4638406764574989,
+        "ic95_inferior": 0.4578938059585962,
+        "ic95_superior": 0.4697978488307142
+      }
+    ],
+    "prediabetes_final_sin_ajuste": {
+      "sin_diagnostico": 0.11270766564271054,
+      "prediabetes": 0.2423610600686475,
+      "diabetes": 0.32621911790297453
+    }
+  }
+}

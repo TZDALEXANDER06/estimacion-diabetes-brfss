@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "jupyter.notebookFileRoot": "${fileDirname}",
+  "jupyter.askForKernelRestart": false,
+  "notebook.output.textLineLimit": 60,
+  "notebook.output.scrolling": true,
+  "files.exclude": { "**/__pycache__": true, ".pytest_cache": true }
+}
