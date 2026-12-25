@@ -22,9 +22,12 @@ general, entre otras), la aplicación devuelve:
 
 | Evaluación | Personas | AP | AUROC | Pendiente de calibración |
 |---|---|---|---|---|
-| Validación cruzada (5 partes), BRFSS 2015 | 429.360 | 0,478 | 0,858 | 1,00 |
+| Validación cruzada (5 partes), BRFSS 2015 | 429.360 | 0,478 | 0,858 | 1,00 \* |
 | Conjunto de prueba sellado (abierto una vez) | 64.404 | 0,473 | 0,857 | 1,00 |
 | Validación externa, BRFSS 2025 | 342.539 | 0,462 | 0,836 | 0,95 |
+
+\* Tras calibrar con Platt sobre esas mismas predicciones, vale 1 por construcción; la evidencia independiente es la de
+la prueba sellada y la de 2025.
 
 La prevalencia es 13,3 % en 2015 (AP de un modelo al azar: 0,133). En 2025 la diabetes declarada sube a 15,1 % y el
 nivel de las probabilidades se actualiza con un ajuste del intercepto evaluado en datos independientes.
@@ -57,17 +60,46 @@ HTML, CSS y JavaScript sin frameworks · Vercel.
 | `docs/decisiones/` | Registro de decisiones D1 a D14 |
 | `configs/` | Reglas de recodificación y configuración |
 
-## Ejecutar
+## Usarlo en tu computadora
+
+El modelo final ya viene incluido (`artifacts/modelo_18_preguntas_2025.joblib`, 35 MB): no hace falta descargar los
+datos ni entrenar. Se necesita Python 3.12.
 
 ```bash
+git clone https://github.com/TZDALEXANDER06/estimacion-diabetes-brfss.git
+cd estimacion-diabetes-brfss
 py -3.12 -m venv .venv
 .venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -m uvicorn api.main:app
 ```
 
-Los datos del BRFSS (2,2 GB) y los modelos entrenados (`.joblib`) no se suben al repositorio. Para regenerarlos:
+En Linux o macOS: `python3.12 -m venv .venv` y `.venv/bin/python` en lugar de `.venv/Scripts/python`.
 
-1. Descargar `LLCP2015XPT.zip` desde https://www.cdc.gov/brfss/annual_data/annual_2015.html y `LLCP2025XPT.zip`
-   desde la página de 2025, y descomprimirlos en `data/raw/`.
+- Página web: `http://127.0.0.1:8000/`
+- Documentación interactiva de la API: `http://127.0.0.1:8000/docs`
+
+Ejemplo de consulta a la API:
+
+```python
+import httpx
+
+persona = {"edad": 55, "sexo": "mujer", "hispano": "si", "raza": "mestiza", "estatura_cm": 160, "peso_kg": 80,
+           "presion_alta": "si", "medicamento_presion": "si", "colesterol_alto": "no",
+           "ultima_medicion_colesterol": "menos_1", "infarto": "no", "enfermedad_coronaria": "no",
+           "enfermedad_renal": "no", "salud_general": "buena", "dificultad_caminar": "no", "vacuna_neumonia": "no",
+           "situacion_laboral": "empleado", "tragos_semana": "ninguno"}
+r = httpx.post("http://127.0.0.1:8000/v2/prediccion", json=persona).json()
+print(r["titulo"], r["porcentaje"], "%")
+```
+
+> El archivo `.joblib` se abre con `pickle`: cárgalo solo si lo descargaste de este repositorio.
+
+## Reproducir el entrenamiento
+
+Los datos del BRFSS (2,2 GB) y los demás modelos no se suben al repositorio. Para regenerarlos:
+
+1. Descargar los archivos de 2015 y 2025 en formato SAS (XPT) desde https://www.cdc.gov/brfss/annual_data/annual_data.htm
+   y descomprimirlos en `data/raw/` como `LLCP2015.XPT` y `LLCP2025.XPT`.
 2. Ejecutar en orden:
 
 | Paso | Comando |
@@ -77,15 +109,7 @@ Los datos del BRFSS (2,2 GB) y los modelos entrenados (`.joblib`) no se suben al
 | Modelo final de 18 preguntas | `python -m src.experiments.m8_modelo_18` |
 | Evaluación completa del modelo final | `python -m src.experiments.m9_evaluacion_18` |
 | Variables del cuaderno | `python -m src.data.variables36` |
-| Pruebas | `python -m pytest` |
-
-3. Levantar la API y la página web:
-
-```bash
-.venv/Scripts/uvicorn api.main:app --reload
-```
-
-Página en `http://127.0.0.1:8000/` y documentación interactiva en `http://127.0.0.1:8000/docs`.
+| Pruebas | `python -m pytest` (las que necesitan los datos se omiten si no están) |
 
 ## Reglas del proyecto
 

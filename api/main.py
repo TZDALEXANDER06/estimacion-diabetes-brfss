@@ -10,7 +10,7 @@ import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -24,10 +24,18 @@ CARPETA_WEB = Path(os.environ.get("DIABETES_WEB", RAIZ / "web" if (RAIZ / "web")
 
 @asynccontextmanager
 async def ciclo_de_vida(app: FastAPI):
-    servicio.predictor()   # el modelo se carga una sola vez al iniciar
-    if servicio18.ruta_modelo().exists():
-        servicio18.predictor()
+    # Cada modelo se carga una sola vez al iniciar. El repositorio publico solo incluye el final (18 preguntas);
+    # el de la primera version es opcional.
+    for s in (servicio, servicio18):
+        if s.ruta_modelo().exists():
+            s.predictor()
     yield
+
+
+def requiere_v1() -> None:
+    if not servicio.ruta_modelo().exists():
+        raise HTTPException(503, "El modelo de la primera versión (13 preguntas) no está instalado. Use /v2/modelo y "
+                                 "/v2/prediccion, o genérelo con python -m src.experiments.m7_reentrenar_100.")
 
 
 app = FastAPI(title="Estimación de la probabilidad de diabetes declarada",
@@ -41,11 +49,13 @@ app.add_middleware(CORSMiddleware,
 
 @app.get("/salud")
 def salud() -> dict:
-    return {"estado": "ok", "modelo": servicio.ruta_modelo().name, "modelo_v2": servicio18.ruta_modelo().name}
+    nombre = lambda s: s.ruta_modelo().name if s.ruta_modelo().exists() else None  # noqa: E731
+    return {"estado": "ok", "modelo": nombre(servicio), "modelo_v2": nombre(servicio18)}
 
 
 @app.get("/modelo")
 def modelo() -> dict:
+    requiere_v1()
     meta, a = servicio.metadatos(), servicio.predictor().a
     return {"version": servicio.ruta_modelo().stem, "decision": meta.get("decision"),
             "algoritmo": "XGBoost con calibración de Platt", "variables": servicio.predictor().variables,
@@ -57,6 +67,7 @@ def modelo() -> dict:
 
 @app.post("/prediccion", response_model=Resultado)
 def prediccion(entrada: Entrada) -> Resultado:
+    requiere_v1()
     return servicio.estimar(entrada)
 
 
